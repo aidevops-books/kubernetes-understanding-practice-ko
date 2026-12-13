@@ -57,3 +57,13 @@ Copyright © 2026 John Bae
 - 실습 코드·명령·설정: [MIT](LICENSE)
 - 설명 문서: [CC BY-NC-ND 4.0](LICENSE-docs). 문서의 코드·명령은 MIT 적용.
 - 외부 이미지와 추가 구성 요소는 각 프로젝트 라이선스를 따릅니다.
+## 복습·검증 자료
+
+- [기술 판단 가이드](course/TECHNICAL_GUIDE.md): Gateway 조건·Secret·Probe·HPA·저장·종료 코드
+- [재실습·장애 해결과 kubectl 명령](course/OPERATIONS_GUIDE.md)
+- [화면에서 생략한 전체 명령 기록](course/HISTORICAL_COMMANDS.md)
+- [Job 실패 전파 Before & After](course/JOB_FAILURE_COMPARISON.md)
+- [Pod UID와 저장 값의 실제 비교](course/PERSISTENCE_COMPARISON.md)
+- [상황 문제 모음](course/QUIZ_WORKBOOK.md)
+- [정책 강의 내부 챕터](course/POLICY_CHAPTERS.md)
+- [최종 성취도 체크리스트](course/FINAL_CHECKLIST.md) · [PDF](course/FINAL_CHECKLIST.pdf)

@@ -1,0 +1,270 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>화면에서 사용한 전체 명령어</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="화면에서-사용한-전체-명령어">화면에서 사용한 전체 명령어</h1>
+<p>다음은 영상의 실제 실행 인수입니다. 당시 Namespace·Pod·Job 이름과 경로를 보존한 기록이며 현재 환경에서 그대로 실행하는 일괄 스크립트가 아닙니다. 현재 실습은 각 lessons 문서의 시작 조건과 명령을 사용합니다. 화면의 생략 기호 대신 아래 전체 인수를 대조할 수 있습니다.</p>
+<h2 id="01강-ch01">01강 · ch01</h2>
+<h2 id="02강-ch21">02강 · ch21</h2>
+<h2 id="03강-ch02">03강 · ch02</h2>
+<h3 id="노드의-실행-상태">노드의 실행 상태</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'nodes'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'wide'</span>
+</code></pre></div>
+
+<h3 id="제어-구성-요소의-실제-배치">제어 구성 요소의 실제 배치</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pods'</span> <span style="color: #BA2121">'-n'</span> <span style="color: #BA2121">'kube-system'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'wide'</span>
+</code></pre></div>
+
+<h2 id="04강-ch03">04강 · ch03</h2>
+<h3 id="현재-접속-대상">현재 접속 대상</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'config'</span> <span style="color: #BA2121">'current-context'</span>
+</code></pre></div>
+
+<h3 id="노드의-실행-환경">노드의 실행 환경</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'nodes'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'custom-columns=NAME:.metadata.name,KUBELET:.status.nodeInfo.kubeletVersion,RUNTIME:.status.nodeInfo.containerRuntimeVersion'</span>
+</code></pre></div>
+
+<h2 id="05강-ch05">05강 · ch05</h2>
+<h3 id="단독-pod의-애플리케이션-응답">단독 Pod의 애플리케이션 응답</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;30;i++){try{const r=await fetch(''http://127.0.0.1:3000/health'',{signal:AbortSignal.timeout(1000)});if(r.ok){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h2 id="06강-ch08">06강 · ch08</h2>
+<h3 id="저장하지-않는-서버-검증">저장하지 않는 서버 검증</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'apply'</span> <span style="color: #BA2121">'--dry-run=server'</span> <span style="color: #BA2121">'-f'</span> <span style="color: #BA2121">'k8s/07-deployment.yaml'</span>
+</code></pre></div>
+
+<h3 id="잘못된-포트-설정의-오류-기록">잘못된 포트 설정의 오류 기록</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'logs'</span> <span style="color: #BA2121">'lecture-bad-port'</span>
+</code></pre></div>
+
+<h2 id="07강-ch06">07강 · ch06</h2>
+<h3 id="단독-pod-삭제-이후">단독 Pod 삭제 이후</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pods'</span> <span style="color: #BA2121">'-l'</span> <span style="color: #BA2121">'app=flowboard-api'</span>
+</code></pre></div>
+
+<h3 id="이름과-실제-소유-관계">이름과 실제 소유 관계</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pods'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'custom-columns=NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].kind,UID:.metadata.uid'</span>
+</code></pre></div>
+
+<h3 id="deployment의-준비-상태-회복">Deployment의 준비 상태 회복</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'rollout'</span> <span style="color: #BA2121">'status'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--timeout=180s'</span>
+</code></pre></div>
+
+<h2 id="08강-ch07">08강 · ch07</h2>
+<h3 id="대상에-실제로-붙은-label">대상에 실제로 붙은 Label</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pods'</span> <span style="color: #BA2121">'--show-labels'</span>
+</code></pre></div>
+
+<h3 id="service의-실제-요청-대상">Service의 실제 요청 대상</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'endpointslices'</span> <span style="color: #BA2121">'-l'</span> <span style="color: #BA2121">'kubernetes.io/service-name=flowboard-api'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'custom-columns=NAME:.metadata.name,ADDRESSES:.endpoints[*].addresses,READY:.endpoints[*].conditions.ready'</span>
+</code></pre></div>
+
+<h2 id="09강-ch10">09강 · ch10</h2>
+<h3 id="service의-실제-요청-대상_1">Service의 실제 요청 대상</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'endpointslices'</span> <span style="color: #BA2121">'-l'</span> <span style="color: #BA2121">'kubernetes.io/service-name=flowboard-api'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'custom-columns=NAME:.metadata.name,ADDRESSES:.endpoints[*].addresses,READY:.endpoints[*].conditions.ready'</span>
+</code></pre></div>
+
+<h3 id="service-경로의-http-응답">Service 경로의 HTTP 응답</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;20;i++){try{const r=await fetch(''http://flowboard-api/health'',{signal:AbortSignal.timeout(3000)});if(r.status===200){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h2 id="10강-ch11">10강 · ch11</h2>
+<h3 id="ingressclass와-구현체의-연결">IngressClass와 구현체의 연결</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'ingressclass'</span>
+</code></pre></div>
+
+<h3 id="루트-경로의-진입-결과">루트 경로의 진입 결과</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'curl.exe'</span> <span style="color: #BA2121">'-s'</span> <span style="color: #BA2121">'-i'</span> <span style="color: #BA2121">'--max-time'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'http://127.0.0.1:18090/'</span>
+</code></pre></div>
+
+<h3 id="카운터-경로의-백엔드">카운터 경로의 백엔드</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'curl.exe'</span> <span style="color: #BA2121">'-s'</span> <span style="color: #BA2121">'-i'</span> <span style="color: #BA2121">'--max-time'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'http://127.0.0.1:18090/api/count'</span>
+</code></pre></div>
+
+<h3 id="정확한-상태-확인-경로">정확한 상태 확인 경로</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'curl.exe'</span> <span style="color: #BA2121">'-s'</span> <span style="color: #BA2121">'-i'</span> <span style="color: #BA2121">'--max-time'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'http://127.0.0.1:18090/health'</span>
+</code></pre></div>
+
+<h3 id="하위-경로가-선택하는-규칙">하위 경로가 선택하는 규칙</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'curl.exe'</span> <span style="color: #BA2121">'-s'</span> <span style="color: #BA2121">'-i'</span> <span style="color: #BA2121">'--max-time'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'http://127.0.0.1:18090/health/check'</span>
+</code></pre></div>
+
+<h2 id="11강-ch13">11강 · ch13</h2>
+<h3 id="주입된-redis-연결-설정">주입된 Redis 연결 설정</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'console.log(JSON.stringify({REDIS_HOST:process.env.REDIS_HOST,REDIS_PORT:process.env.REDIS_PORT??''(default 6379)''}))'</span>
+</code></pre></div>
+
+<h3 id="설정-변경-전-기준값">설정 변경 전 기준값</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'console.log(JSON.stringify({LOG_LEVEL:process.env.LOG_LEVEL}))'</span>
+</code></pre></div>
+
+<h3 id="설정-변경-뒤-기존-프로세스">설정 변경 뒤 기존 프로세스</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'console.log(JSON.stringify({LOG_LEVEL:process.env.LOG_LEVEL}))'</span>
+</code></pre></div>
+
+<h3 id="교체한-컨테이너의-설정">교체한 컨테이너의 설정</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'console.log(JSON.stringify({LOG_LEVEL:process.env.LOG_LEVEL}))'</span>
+</code></pre></div>
+
+<h2 id="12강-ch14">12강 · ch14</h2>
+<h3 id="의존성-중단-시-준비-응답">의존성 중단 시 준비 응답</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;20;i++){try{const r=await fetch(''http://localhost:3000/ready'',{signal:AbortSignal.timeout(3000)});if(r.status===503){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h3 id="준비-실패가-반영된-요청-대상">준비 실패가 반영된 요청 대상</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'endpointslices'</span> <span style="color: #BA2121">'-l'</span> <span style="color: #BA2121">'kubernetes.io/service-name=flowboard-api'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h3 id="의존성-복구-후-준비-응답">의존성 복구 후 준비 응답</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;20;i++){try{const r=await fetch(''http://flowboard-api/api/count'',{signal:AbortSignal.timeout(3000)});if(r.status===200){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h3 id="복구된-요청-대상-조건">복구된 요청 대상 조건</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'endpointslices'</span> <span style="color: #BA2121">'-l'</span> <span style="color: #BA2121">'kubernetes.io/service-name=flowboard-api'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h2 id="13강-ch15">13강 · ch15</h2>
+<h3 id="교체-전-저장할-기준값">교체 전 저장할 기준값</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-redis'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'SET'</span> <span style="color: #BA2121">'lecture-proof'</span> <span style="color: #BA2121">'persistent-value'</span>
+</code></pre></div>
+
+<h3 id="명시적인-디스크-기록">명시적인 디스크 기록</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-redis'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'SAVE'</span>
+</code></pre></div>
+
+<h3 id="교체-후-값-읽기">교체 후 값 읽기</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-redis'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'GET'</span> <span style="color: #BA2121">'lecture-proof'</span>
+</code></pre></div>
+
+<h2 id="14강-ch17">14강 · ch17</h2>
+<h3 id="확장-뒤-준비된-복제본">확장 뒤 준비된 복제본</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'deployment'</span> <span style="color: #BA2121">'flowboard-api'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h3 id="실패한-버전-교체의-관측">실패한 버전 교체의 관측</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'rollout'</span> <span style="color: #BA2121">'status'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--timeout=20s'</span>
+</code></pre></div>
+
+<h3 id="이전-템플릿으로의-복귀">이전 템플릿으로의 복귀</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'rollout'</span> <span style="color: #BA2121">'status'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--timeout=180s'</span>
+</code></pre></div>
+
+<h3 id="롤백-후-실제-기능-응답">롤백 후 실제 기능 응답</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;20;i++){try{const r=await fetch(''http://flowboard-api/api/count'',{signal:AbortSignal.timeout(3000)});if(r.status===200){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h3 id="지표에-따른-자동-확장-결과">지표에 따른 자동 확장 결과</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'hpa'</span> <span style="color: #BA2121">'lecture04-hpa-demo'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h2 id="15강-ch20">15강 · ch20</h2>
+<h3 id="잘못된-포트-설정의-오류-기록_1">잘못된 포트 설정의 오류 기록</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'logs'</span> <span style="color: #BA2121">'lecture-bad-port'</span>
+</code></pre></div>
+
+<h3 id="통합-경로의-실제-카운터">통합 경로의 실제 카운터</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;20;i++){try{const r=await fetch(''http://flowboard-api/api/count'',{signal:AbortSignal.timeout(3000)});if(r.status===200){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h2 id="16강-ch04">16강 · ch04</h2>
+<h3 id="애플리케이션-이미지-빌드">애플리케이션 이미지 빌드</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'docker'</span> <span style="color: #BA2121">'build'</span> <span style="color: #BA2121">'-t'</span> <span style="color: #BA2121">'flowboard-api:1.0'</span> <span style="color: #BA2121">'api'</span>
+</code></pre></div>
+
+<h3 id="로컬-노드에-이미지-준비">로컬 노드에 이미지 준비</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kind'</span> <span style="color: #BA2121">'load'</span> <span style="color: #BA2121">'docker-image'</span> <span style="color: #BA2121">'flowboard-api:1.0'</span> <span style="color: #BA2121">'flowboard-web:1.0'</span> <span style="color: #BA2121">'--name'</span> <span style="color: #BA2121">'flowboard'</span>
+</code></pre></div>
+
+<h2 id="17강-ch09">17강 · ch09</h2>
+<h3 id="web-응답과-프록시의-연결">Web 응답과 프록시의 연결</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'fetch(''http://flowboard-web/'').then(async r=&gt;{const t=await r.text();console.log(JSON.stringify({status:r.status,html:t.includes(''&lt;html'')}));if(!r.ok)process.exit(2)})'</span>
+</code></pre></div>
+
+<h2 id="18강-ch12">18강 · ch12</h2>
+<h3 id="gateway-명세의-서버-검증">Gateway 명세의 서버 검증</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'apply'</span> <span style="color: #BA2121">'--dry-run=server'</span> <span style="color: #BA2121">'-f'</span> <span style="color: #BA2121">'k8s/18-gateway.yaml'</span>
+</code></pre></div>
+
+<h3 id="gateway의-실제-상태">Gateway의 실제 상태</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'gateway'</span> <span style="color: #BA2121">'flowboard-gateway'</span>
+</code></pre></div>
+
+<h3 id="route의-수용과-참조-조건">Route의 수용과 참조 조건</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'httproute'</span> <span style="color: #BA2121">'flowboard-route'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h3 id="gateway를-거친-실제-업무-요청">Gateway를 거친 실제 업무 요청</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'curl.exe'</span> <span style="color: #BA2121">'-s'</span> <span style="color: #BA2121">'-i'</span> <span style="color: #BA2121">'--max-time'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'http://127.0.0.1:18090/api/count'</span>
+</code></pre></div>
+
+<h2 id="19강-ch16">19강 · ch16</h2>
+<h3 id="statefulset-교체-전-식별자">StatefulSet 교체 전 식별자</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pod'</span> <span style="color: #BA2121">'flowboard-redis-0'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'custom-columns=NAME:.metadata.name,UID:.metadata.uid'</span>
+</code></pre></div>
+
+<h3 id="새-서수-pod의-저장된-값">새 서수 Pod의 저장된 값</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'flowboard-redis-0'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'GET'</span> <span style="color: #BA2121">'stateful-proof'</span>
+</code></pre></div>
+
+<h3 id="statefulset-교체-후-식별자">StatefulSet 교체 후 식별자</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pod'</span> <span style="color: #BA2121">'flowboard-redis-0'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'custom-columns=NAME:.metadata.name,UID:.metadata.uid'</span>
+</code></pre></div>
+
+<h3 id="실제-생성된-저장-요구">실제 생성된 저장 요구</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pvc'</span>
+</code></pre></div>
+
+<h2 id="20강-ch18">20강 · ch18</h2>
+<h3 id="완료된-조회-작업의-결과">완료된 조회 작업의 결과</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'logs'</span> <span style="color: #BA2121">'job/visit-report'</span>
+</code></pre></div>
+
+<h3 id="수동-스냅샷-작업의-기록">수동 스냅샷 작업의 기록</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'logs'</span> <span style="color: #BA2121">'job/lecture04-snapshot'</span>
+</code></pre></div>
+
+<h3 id="실제-일정에서-생성된-job">실제 일정에서 생성된 Job</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'jobs'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h3 id="일정-실행의-실제-작업-결과">일정 실행의 실제 작업 결과</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'logs'</span> <span style="color: #BA2121">'job/redis-snapshot-29950102'</span>
+</code></pre></div>
+
+<h2 id="21강-ch19">21강 · ch19</h2>
+<h3 id="개발-주체의-읽기-권한">개발 주체의 읽기 권한</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'flowboard-dev'</span> <span style="color: #BA2121">'auth'</span> <span style="color: #BA2121">'can-i'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pods'</span> <span style="color: #BA2121">'--as=system:serviceaccount:flowboard-dev:dev-viewer'</span>
+</code></pre></div>
+
+<h3 id="같은-주체의-삭제-권한">같은 주체의 삭제 권한</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'flowboard-dev'</span> <span style="color: #BA2121">'auth'</span> <span style="color: #BA2121">'can-i'</span> <span style="color: #BA2121">'delete'</span> <span style="color: #BA2121">'pods'</span> <span style="color: #BA2121">'--as=system:serviceaccount:flowboard-dev:dev-viewer'</span>
+</code></pre></div>
+
+<h3 id="정책으로-주입된-자원-기본값">정책으로 주입된 자원 기본값</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'flowboard-dev'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pod'</span> <span style="color: #BA2121">'lecture-defaults'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h3 id="할당량을-넘는-생성-요청">할당량을 넘는 생성 요청</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'flowboard-dev'</span> <span style="color: #BA2121">'apply'</span> <span style="color: #BA2121">'-f'</span> <span style="color: #BA2121">'D:\SNW\MyProjects\EBook\production-kubernetes-master-manuscript-v1\editions\cloud-native-series\04-kubernetes-understanding-practice\KR\LECTURE\v1.6\practice-project\quota-reject-pod.yaml'</span>
+</code></pre></div>
+
+<h3 id="실행-중-메모리-종료-사유">실행 중 메모리 종료 사유</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'get'</span> <span style="color: #BA2121">'pod'</span> <span style="color: #BA2121">'lecture-oom'</span> <span style="color: #BA2121">'-o'</span> <span style="color: #BA2121">'json'</span>
+</code></pre></div>
+
+<h3 id="정책-적용-전-통신-기준">정책 적용 전 통신 기준</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'np-unlabeled'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'timeout'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'-h'</span> <span style="color: #BA2121">'flowboard-redis'</span> <span style="color: #BA2121">'ping'</span>
+</code></pre></div>
+
+<h3 id="선택되지-않은-출발지의-통신">선택되지 않은 출발지의 통신</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'np-unlabeled'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'timeout'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'-h'</span> <span style="color: #BA2121">'flowboard-redis'</span> <span style="color: #BA2121">'ping'</span>
+</code></pre></div>
+
+<h3 id="허용된-출발지의-통신">허용된 출발지의 통신</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'np-labeled'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'timeout'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'-h'</span> <span style="color: #BA2121">'flowboard-redis'</span> <span style="color: #BA2121">'ping'</span>
+</code></pre></div>
+
+<h3 id="정책-아래-실제-api-경로">정책 아래 실제 API 경로</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'deployment/flowboard-api'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'node'</span> <span style="color: #BA2121">'-e'</span> <span style="color: #BA2121">'(async()=&gt;{for(let i=0;i&lt;20;i++){try{const r=await fetch(''http://flowboard-api/api/count'',{signal:AbortSignal.timeout(3000)});if(r.status===200){console.log(JSON.stringify({status:r.status,body:await r.json()}));return;}}catch{}await new Promise(r=&gt;setTimeout(r,500));}process.exit(2);})()'</span>
+</code></pre></div>
+
+<h3 id="정책-정리-이후의-통신">정책 정리 이후의 통신</h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>&amp; <span style="color: #BA2121">'kubectl'</span> <span style="color: #BA2121">'--context'</span> <span style="color: #BA2121">'kind-flowboard'</span> <span style="color: #BA2121">'--namespace'</span> <span style="color: #BA2121">'lecture04-20261205'</span> <span style="color: #BA2121">'exec'</span> <span style="color: #BA2121">'np-unlabeled'</span> <span style="color: #BA2121">'--'</span> <span style="color: #BA2121">'timeout'</span> <span style="color: #BA2121">'5'</span> <span style="color: #BA2121">'redis-cli'</span> <span style="color: #BA2121">'-h'</span> <span style="color: #BA2121">'flowboard-redis'</span> <span style="color: #BA2121">'ping'</span>
+</code></pre></div></html>

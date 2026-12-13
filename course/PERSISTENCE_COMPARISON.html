@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pod 교체와 저장 값의 실제 비교</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="pod-교체와-저장-값의-실제-비교">Pod 교체와 저장 값의 실제 비교</h1>
+<p>브라우저 장애·복구 시연과 별개로 수행한 저장 검증입니다. 같은 PVC와 저장 모델에서 교체 전 SAVE를 완료했고, 비교 사이 방문 카운터를 증가시키는 HTTP 요청은 보내지 않았습니다. Namespace는 flowboard입니다. 아래 UID와 값은 실제 실행 기록의 발췌입니다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>시점</th>
+<th>Pod UID</th>
+<th>저장 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deployment</td>
+<td>before</td>
+<td>eedd26ee-8eeb-48b9-b052-93616ba9c0c5</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>after</td>
+<td>5d9cacb3-fe1c-4162-8a1f-205db4add4ff</td>
+<td>12</td>
+</tr>
+<tr>
+<td>StatefulSet</td>
+<td>before</td>
+<td>253ae94a-c6f6-43bd-b3e8-d257dd0c2a98</td>
+<td>4</td>
+</tr>
+<tr>
+<td>StatefulSet</td>
+<td>after</td>
+<td>dea07735-1372-42c2-bfdb-5e799829a745</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>교체 전후 UID가 다르고 저장 값이 유지된 것을 함께 확인합니다. 두 모델 사이 데이터 이전 실험이 아니며, 이 결과만으로 다른 저장 방식이나 백업·복제·고가용성까지 검증한 것은 아닙니다.</p></html>

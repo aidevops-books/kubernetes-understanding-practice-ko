@@ -20,8 +20,15 @@ spec:
           command: ["sh", "-c"]
           args:
             - |
+              set -eu
               NOW=$(date -u +%FT%TZ)
-              COUNT=$(redis-cli -h flowboard-redis GET visit-count)
+              COUNT=$(redis-cli -e -h flowboard-redis GET visit-count) || {
+                echo redis_query_failed >&2
+                exit 1
+              }
+              case "$COUNT" in
+                ''|*[!0-9]*) echo invalid_counter >&2; exit 1 ;;
+              esac
               echo "report at $NOW visit-count=$COUNT"
 ---
 # 일정에 따라 반복하는 CronJob: 5분마다 Redis 스냅샷(SAVE)을 요청한다.

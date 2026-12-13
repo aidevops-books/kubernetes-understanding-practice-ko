@@ -1,0 +1,68 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlowBoard 최종 성취도 체크리스트</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="flowboard-최종-성취도-체크리스트">FlowBoard 최종 성취도 체크리스트</h1>
+<p>아래 항목을 자신의 말로 설명하고 명령·상태·실제 응답으로 확인합니다. 단순히 객체를 생성한 것과 동작을 검증한 것을 구분합니다.</p>
+<ul>
+<li>[ ] 소스 변경 → 이미지 빌드 → kind 로드 → 새 Pod 배포 → 응답 확인을 설명한다.</li>
+<li>[ ] Pod 삭제 전후 UID로 새 실행 단위가 생성되었는지 확인한다.</li>
+<li>[ ] Service selector·Pod Label·EndpointSlice의 연결을 확인한다.</li>
+<li>[ ] Ingress와 Gateway의 책임·경로·사용자 진입점을 설명한다.</li>
+<li>[ ] startup·readiness·liveness 실패 결과를 구분한다.</li>
+<li>[ ] ConfigMap의 환경 변수·볼륨·subPath 갱신 시점을 구분한다.</li>
+<li>[ ] Redis 저장 방식·마운트 경로·Pod 교체 전후 UID와 저장 값을 대조한다.</li>
+<li>[ ] StatefulSet 이름 유지와 UID 변경·데이터 복제·이전의 차이를 설명한다.</li>
+<li>[ ] HPA CPU requests 기준과 메트릭 조회 조건을 확인한다.</li>
+<li>[ ] Deployment 롤백이 외부 데이터까지 복원하지 않음을 설명한다.</li>
+<li>[ ] Job 완료와 업무 성공을 구분하고 Redis 조회 실패를 실제 실패로 처리한다.</li>
+<li>[ ] RBAC 권한 거절과 NetworkPolicy 통신 차단을 서로 다른 실험으로 검증한다.</li>
+<li>[ ] 로그 조회 성공과 애플리케이션 오류를 구분한다.</li>
+<li>[ ] 장애 때 Context·Namespace → Pod/Ready → Service/Endpoint → 설정·로그 → 실제 요청 → 데이터 순으로 확인한다.</li>
+</ul>
+<h2 id="기록">기록</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>실험 조건·명령</th>
+<th>관측한 상태·응답</th>
+<th>해석·다음 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정상 요청</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>의존성 중단</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>복구 요청</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pod 교체·저장 값</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Job 정상·실패</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>정책 허용·거절</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>후속 학습에서는 실습용 단일 Redis와 로컬 Node의 제약을 넘어 백업 복원·고가용성·비밀 정보 관리·관측·운영 배포 전략을 다룹니다.</p></html>

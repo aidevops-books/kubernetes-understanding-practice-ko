@@ -14,4 +14,12 @@ scripts/verify.ps1
 <li>Job·CronJob: <a href="lessons/20-ch18.html">20강</a></li>
 <li>권한·자원·통신 정책: <a href="lessons/21-ch19.html">21강</a></li>
 </ul>
-<p>강의별 시작 조건과 복구 명령을 확인합니다. 원본 YAML을 파일 번호순으로 전부 적용하는 절차가 아닙니다.</p></html>
+<p>강의별 시작 조건과 복구 명령을 확인합니다. 원본 YAML을 파일 번호순으로 전부 적용하는 절차가 아닙니다.</p>
+<h2 id="개발-정책-namespace">개발 정책 Namespace</h2>
+<p>개발 정책 실습은 날짜가 없는 <code>flowboard-dev</code>를 사용합니다. 강좌의 YAML과 권한 주체 참조를 같은 Namespace로 맞춥니다.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard apply <span style="color: #666">-f</span> k8s/17-namespace-guardrails.yaml
+kubectl --context kind-flowboard --namespace flowboard-dev auth can-i get pods -<span style="color: #666">-as</span>=system:serviceaccount:flowboard-dev:dev-viewer
+kubectl --context kind-flowboard --namespace flowboard-dev auth can-i delete pods -<span style="color: #666">-as</span>=system:serviceaccount:flowboard-dev:dev-viewer
+</code></pre></div>
+
+<p>기존 서비스 요청·저장·장애 실험의 기록에는 당시 격리 환경의 Namespace가 남아 있습니다. 실제 결과를 다른 Namespace의 결과로 치환하지 않습니다. 공유 환경에서는 자신의 Namespace와 YAML·명령·권한 주체를 함께 맞추어 실습합니다.</p></html>

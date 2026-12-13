@@ -62,3 +62,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/port-forward.ps1
 ## 결과를 읽는 기준
 
 Pod Running, Ready, Service Endpoint, HTTP 응답, 저장 데이터는 각각 확인합니다. 예상 실패가 나오는 실습은 해당 강의에 이유와 복구 명령을 적었습니다. NetworkPolicy는 객체 생성만으로 시행을 확인하지 않습니다. 실습 후 복구 명령을 실행하고 verify로 정상 응답을 확인합니다. Namespace·PVC·클러스터 전체 삭제는 자동 실행하지 않습니다.
+
+## 복습·검증 자료
+
+- [GitHub 실습 저장소](https://github.com/aidevops-books/kubernetes-understanding-practice-ko/tree/main/course)
+- [기술 판단 가이드](TECHNICAL_GUIDE.md)
+- [재실습·장애 확인과 kubectl 명령](OPERATIONS_GUIDE.md)
+- [화면에서 생략한 전체 명령 기록](HISTORICAL_COMMANDS.md)
+- [Job 실패 전파 비교](JOB_FAILURE_COMPARISON.md)
+- [상황 문제 모음](QUIZ_WORKBOOK.md)
+- [최종 성취도 체크리스트](FINAL_CHECKLIST.md) · [PDF](FINAL_CHECKLIST.pdf)
+
+- [Pod UID와 저장 값 실제 비교](PERSISTENCE_COMPARISON.md)
+
+- [정책 강의 내부 챕터](POLICY_CHAPTERS.md)
