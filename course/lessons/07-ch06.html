@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>07강 · Pod를 지웠는데 왜 다시 생길까: 되살림과 새 생성</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="07강-pod를-지웠는데-왜-다시-생길까-되살림과-새-생성">07강 · Pod를 지웠는데 왜 다시 생길까: 되살림과 새 생성</h1>
+<ol>
+<li>Pod에서 Deployment까지: 실행과 선언적 관리 · 원본 자료 ID <code>ch06</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>scripts/service.ps1로 정상 상태를 만든 뒤 실행합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/07-deployment.yaml">k8s/07-deployment.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard get pods -l app=flowboard-api -o wide
+kubectl --context kind-flowboard --namespace flowboard delete pod -l app=flowboard-api
+kubectl --context kind-flowboard --namespace flowboard rollout status deployment/flowboard-api --timeout=180s
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>이전 UID와 새 UID를 비교합니다. 삭제한 프로세스의 부활과 원하는 복제본 수를 위한 새 Pod 생성은 다릅니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>scripts/verify.ps1
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="06-ch08.html">이전 강의</a> · <a href="08-ch07.html">다음 강의</a></p></html>

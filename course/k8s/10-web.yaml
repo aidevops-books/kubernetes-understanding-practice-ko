@@ -1,0 +1,35 @@
+# Chapter 10 실습용.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flowboard-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flowboard-web
+  template:
+    metadata:
+      labels:
+        app: flowboard-web
+    spec:
+      containers:
+        - name: web
+          image: flowboard-web:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: API_UPSTREAM
+              value: flowboard-api:80
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flowboard-web
+spec:
+  selector:
+    app: flowboard-web
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>21강 · Namespace·RBAC·NetworkPolicy는 서로 다른 문을 잠근다</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="21강-namespace-rbac-networkpolicy는-서로-다른-문을-잠근다">21강 · Namespace·RBAC·NetworkPolicy는 서로 다른 문을 잠근다</h1>
+<ol>
+<li>[심화] 권한·통신·자원 정책 · 원본 자료 ID <code>ch19</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>권한·자원 기본값·통신 정책을 각각 검증합니다. NetworkPolicy 시행을 지원하는 CNI가 필요합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/17-namespace-guardrails.yaml">k8s/17-namespace-guardrails.yaml</a></li>
+<li><a href="../k8s/17-network-policy.yaml">k8s/17-network-policy.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard apply <span style="color: #666">-f</span> k8s/17-namespace-guardrails.yaml
+kubectl --context kind-flowboard --namespace flowboard-dev auth can-i get pods -<span style="color: #666">-as</span>=system:serviceaccount:flowboard-dev:dev-viewer
+kubectl --context kind-flowboard --namespace flowboard-dev auth can-i delete pods -<span style="color: #666">-as</span>=system:serviceaccount:flowboard-dev:dev-viewer
+kubectl --context kind-flowboard --namespace flowboard-dev apply <span style="color: #666">-f</span> <span style="color: #008000">limit-defaults</span>-pod.yaml
+kubectl --context kind-flowboard --namespace flowboard-dev get pod lecture-defaults -o json
+kubectl --context kind-flowboard --namespace flowboard-dev apply <span style="color: #666">-f</span> quota-reject-pod.yaml
+kubectl --context kind-flowboard --namespace flowboard apply <span style="color: #666">-f</span> network-policy-probes.yaml
+kubectl --context kind-flowboard --namespace flowboard wait --for=condition=Ready pod/np-unlabeled pod/np-labeled --timeout=120s
+kubectl --context kind-flowboard --namespace flowboard exec np-unlabeled -- timeout 5 redis-cli -h flowboard-redis ping
+kubectl --context kind-flowboard --namespace flowboard apply <span style="color: #666">-f</span> k8s/17-network-policy.yaml
+kubectl --context kind-flowboard --namespace flowboard exec np-unlabeled -- timeout 5 redis-cli -h flowboard-redis ping
+kubectl --context kind-flowboard --namespace flowboard exec np-labeled -- timeout 5 redis-cli -h flowboard-redis ping
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>get pods는 yes, delete pods는 no이며 후자는 종료 코드 1이 예상됩니다. Quota 초과 Pod 생성도 거절되어야 합니다. NetworkPolicy 적용 전 PONG, 적용 후 미허용 출발지 실패·허용 출발지 PONG을 직접 비교합니다. 양쪽 모두 PONG이면 CNI 미시행을 의심하고 차단 성공으로 표시하지 않습니다. OOM·이미지·스케줄링 예제는 별도 선택 실험이며 종료 코드 137만으로 OOM을 단정하지 않습니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard delete networkpolicy redis-allow-clients --ignore<span style="color: #666">-not</span>-found
+kubectl --context kind-flowboard --namespace flowboard exec np-unlabeled -- timeout 5 redis-cli -h flowboard-redis ping
+kubectl --context kind-flowboard --namespace flowboard delete pod np-unlabeled np-labeled --ignore<span style="color: #666">-not</span>-found
+scripts/verify.ps1
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="20-ch18.html">이전 강의</a></p></html>

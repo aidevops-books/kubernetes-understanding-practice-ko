@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>14강 · 복제본 확장·버전 교체·롤백은 각각 무엇을 바꿀까?</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="14강-복제본-확장-버전-교체-롤백은-각각-무엇을-바꿀까">14강 · 복제본 확장·버전 교체·롤백은 각각 무엇을 바꿀까?</h1>
+<ol>
+<li>저장·변경·복구: 서비스 흐름 완성 · 원본 자료 ID <code>ch17</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>정상 서비스가 필요합니다. HPA는 별도 metrics-server와 CPU requests가 필요합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/14-hpa.yaml">k8s/14-hpa.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard scale deployment/flowboard-api --replicas=2
+kubectl --context kind-flowboard --namespace flowboard rollout status deployment/flowboard-api --timeout=180s
+kubectl --context kind-flowboard --namespace flowboard rollout <span style="color: #008000">history </span>deployment/flowboard-api
+kubectl --context kind-flowboard get apiservice v1beta1.metrics.k8s.io
+kubectl --context kind-flowboard --namespace flowboard apply <span style="color: #666">-f</span> k8s/14-hpa.yaml
+kubectl --context kind-flowboard --namespace flowboard describe hpa flowboard-api
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>averageUtilization 70은 CPU requests 대비 사용률입니다. 예시 200m의 70%는 140m입니다. 실제 운영 YAML의 requests 값은 250m이므로 그 조건과 혼동하지 않습니다. 실제 지표가 없으면 자동 확장 성공으로 판단하지 않습니다. 롤백은 이전 revision이 있을 때만 수행합니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard delete hpa flowboard-api --ignore<span style="color: #666">-not</span>-found
+scripts/service.ps1
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="13-ch15.html">이전 강의</a> · <a href="15-ch20.html">다음 강의</a></p></html>

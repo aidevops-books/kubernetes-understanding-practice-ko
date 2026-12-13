@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20강 · Job이 끝났다는 것과 업무가 한 번 처리됐다는 것</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="20강-job이-끝났다는-것과-업무가-한-번-처리됐다는-것">20강 · Job이 끝났다는 것과 업무가 한 번 처리됐다는 것</h1>
+<ol>
+<li>[심화] Gateway·StatefulSet·Job으로 확장하기 · 원본 자료 ID <code>ch18</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>Redis가 정상 응답해야 합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/15-jobs.yaml">k8s/15-jobs.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard apply <span style="color: #666">-f</span> k8s/15-jobs.yaml
+kubectl --context kind-flowboard --namespace flowboard wait --for=condition=complete job/visit-report --timeout=120s
+kubectl --context kind-flowboard --namespace flowboard logs job/visit-report
+kubectl --context kind-flowboard --namespace flowboard get cronjob redis-snapshot -o yaml
+kubectl --context kind-flowboard --namespace flowboard get jobs --sort-by=.metadata.creationTimestamp
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>NOW·COUNT·echo의 역할과 실제 visit-count를 확인합니다. 수동 Job 완료는 CronJob 일정 발화의 증거가 아닙니다. Complete만으로 조회 성공이나 업무의 정확히 한 번 처리를 단정하지 않습니다. 이미 생성된 Job 템플릿은 변경할 수 없으므로 재실행은 기존 Job 삭제 후 적용하거나 다른 이름으로 생성합니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard delete cronjob redis-snapshot --ignore<span style="color: #666">-not</span>-found
+kubectl --context kind-flowboard --namespace flowboard delete job visit-report --ignore<span style="color: #666">-not</span>-found
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="19-ch16.html">이전 강의</a> · <a href="21-ch19.html">다음 강의</a></p></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11강 · ConfigMap 변경은 언제 process.env까지 도착할까?</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="11강-configmap-변경은-언제-process-env까지-도착할까">11강 · ConfigMap 변경은 언제 process.env까지 도착할까?</h1>
+<ol>
+<li>ConfigMap과 Probe: 설정과 요청 준비 · 원본 자료 ID <code>ch13</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>정상 서비스가 필요합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../api/server.js">api/server.js</a></li>
+<li><a href="../k8s/11-config.yaml">k8s/11-config.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard get configmap flowboard-config -o yaml
+kubectl --context kind-flowboard --namespace flowboard exec deployment/flowboard-api -- printenv REDIS_HOST REDIS_PORT
+kubectl --context kind-flowboard --namespace flowboard rollout restart deployment/flowboard-api
+kubectl --context kind-flowboard --namespace flowboard rollout status deployment/flowboard-api --timeout=180s
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>환경 변수로 주입한 설정은 실행 중 프로세스에 자동으로 갱신되지 않습니다. 설정 저장·Pod 교체·프로세스 실제 값을 따로 확인합니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>scripts/verify.ps1
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="10-ch11.html">이전 강의</a> · <a href="12-ch14.html">다음 강의</a></p></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05강 · 프로세스가 떴다는 것과 요청을 받을 준비가 됐다는 것</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="05강-프로세스가-떴다는-것과-요청을-받을-준비가-됐다는-것">05강 · 프로세스가 떴다는 것과 요청을 받을 준비가 됐다는 것</h1>
+<ol>
+<li>Pod에서 Deployment까지: 실행과 선언적 관리 · 원본 자료 ID <code>ch05</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>기초 Pod는 완성 서비스와 별도 Namespace에서 실행합니다. 같은 app Label의 비정상 Pod를 정상 Service에 섞지 않습니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../api/server.js">api/server.js</a></li>
+<li><a href="../k8s/05-pod.yaml">k8s/05-pod.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard create namespace flowboard-basics
+kubectl --context kind-flowboard --namespace flowboard-basics apply <span style="color: #666">-f</span> k8s/05-pod.yaml
+kubectl --context kind-flowboard --namespace flowboard-basics get pod flowboard-api -o wide
+kubectl --context kind-flowboard --namespace flowboard-basics logs flowboard-api
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>프로세스 시작과 Redis 연결·요청 준비는 다릅니다. Redis가 없는 기초 실험의 실패를 정상 서비스 성공으로 기록하지 않습니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard-basics delete pod flowboard-api --ignore<span style="color: #666">-not</span>-found
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="04-ch03.html">이전 강의</a> · <a href="06-ch08.html">다음 강의</a></p></html>

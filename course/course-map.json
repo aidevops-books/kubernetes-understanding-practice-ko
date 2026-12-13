@@ -1,0 +1,222 @@
+{
+  "course_title": "쿠버네티스, 한 번에 잡기",
+  "revision": "v1.6",
+  "core_count": 15,
+  "deep_count": 6,
+  "lessons": [
+    {
+      "order": 1,
+      "source_id": "ch01",
+      "section": "01. 쿠버네티스의 큰 그림과 실습 환경",
+      "title": "쿠버네티스의 역할: 기존 운영과의 차이·선언적 관리",
+      "note": "01-ch01.md",
+      "files": []
+    },
+    {
+      "order": 2,
+      "source_id": "ch21",
+      "section": "01. 쿠버네티스의 큰 그림과 실습 환경",
+      "title": "쿠버네티스 구조 지도: 실행·제어·요청·저장의 연결",
+      "note": "02-ch21.md",
+      "files": []
+    },
+    {
+      "order": 3,
+      "source_id": "ch02",
+      "section": "01. 쿠버네티스의 큰 그림과 실습 환경",
+      "title": "사용자 요청과 쿠버네티스 제어 요청은 다른 길을 간다",
+      "note": "03-ch02.md",
+      "files": []
+    },
+    {
+      "order": 4,
+      "source_id": "ch03",
+      "section": "01. 쿠버네티스의 큰 그림과 실습 환경",
+      "title": "관측의 기준 만들기: 내 PC·Node·Context·Namespace",
+      "note": "04-ch03.md",
+      "files": []
+    },
+    {
+      "order": 5,
+      "source_id": "ch05",
+      "section": "02. Pod에서 Deployment까지: 실행과 선언적 관리",
+      "title": "프로세스가 떴다는 것과 요청을 받을 준비가 됐다는 것",
+      "note": "05-ch05.md",
+      "files": [
+        "api/server.js",
+        "k8s/05-pod.yaml"
+      ]
+    },
+    {
+      "order": 6,
+      "source_id": "ch08",
+      "section": "02. Pod에서 Deployment까지: 실행과 선언적 관리",
+      "title": "YAML 한 필드의 영향 범위: 부모·참조·서버 검증",
+      "note": "06-ch08.md",
+      "files": [
+        "api/server.js",
+        "k8s/07-deployment.yaml"
+      ]
+    },
+    {
+      "order": 7,
+      "source_id": "ch06",
+      "section": "02. Pod에서 Deployment까지: 실행과 선언적 관리",
+      "title": "Pod를 지웠는데 왜 다시 생길까: 되살림과 새 생성",
+      "note": "07-ch06.md",
+      "files": [
+        "k8s/07-deployment.yaml"
+      ]
+    },
+    {
+      "order": 8,
+      "source_id": "ch07",
+      "section": "02. Pod에서 Deployment까지: 실행과 선언적 관리",
+      "title": "이름은 같은데 연결되지 않는다: Label과 Selector의 계약",
+      "note": "08-ch07.md",
+      "files": [
+        "k8s/09-service.yaml"
+      ]
+    },
+    {
+      "order": 9,
+      "source_id": "ch10",
+      "section": "03. Service와 Ingress: 서비스 통신과 외부 접속",
+      "title": "Service의 port부터 app.listen까지 포트 연결 추적",
+      "note": "09-ch10.md",
+      "files": [
+        "api/server.js",
+        "k8s/09-service.yaml"
+      ]
+    },
+    {
+      "order": 10,
+      "source_id": "ch11",
+      "section": "03. Service와 Ingress: 서비스 통신과 외부 접속",
+      "title": "같은 404도 출처가 다르다: Ingress 규칙과 애플리케이션 경로",
+      "note": "10-ch11.md",
+      "files": [
+        "k8s/10-ingress.yaml",
+        "web/default.conf.template"
+      ]
+    },
+    {
+      "order": 11,
+      "source_id": "ch13",
+      "section": "04. ConfigMap과 Probe: 설정과 요청 준비",
+      "title": "ConfigMap 변경은 언제 process.env까지 도착할까?",
+      "note": "11-ch13.md",
+      "files": [
+        "api/server.js",
+        "k8s/11-config.yaml"
+      ]
+    },
+    {
+      "order": 12,
+      "source_id": "ch14",
+      "section": "04. ConfigMap과 Probe: 설정과 요청 준비",
+      "title": "/ready의 코드 한 줄은 어떻게 트래픽 대상을 바꿀까?",
+      "note": "12-ch14.md",
+      "files": [
+        "api/server.js",
+        "k8s/13-api-operational.yaml"
+      ]
+    },
+    {
+      "order": 13,
+      "source_id": "ch15",
+      "section": "05. 저장·변경·복구: 서비스 흐름 완성",
+      "title": "카운터는 어디에 남는가: Redis 명령에서 PVC까지",
+      "note": "13-ch15.md",
+      "files": [
+        "api/server.js",
+        "k8s/12-redis-pvc.yaml"
+      ]
+    },
+    {
+      "order": 14,
+      "source_id": "ch17",
+      "section": "05. 저장·변경·복구: 서비스 흐름 완성",
+      "title": "복제본 확장·버전 교체·롤백은 각각 무엇을 바꿀까?",
+      "note": "14-ch17.md",
+      "files": [
+        "k8s/14-hpa.yaml"
+      ]
+    },
+    {
+      "order": 15,
+      "source_id": "ch20",
+      "section": "05. 저장·변경·복구: 서비스 흐름 완성",
+      "title": "새로운 변경 요청을 구조도로 설명하고 결과로 검증하기",
+      "note": "15-ch20.md",
+      "files": [
+        "api/server.js",
+        "web/index.html"
+      ]
+    },
+    {
+      "order": 16,
+      "source_id": "ch04",
+      "section": "06. [심화] 소스·이미지·웹 프록시의 연결",
+      "title": "소스 파일을 바꿨는데 왜 실행 중인 코드는 그대로일까?",
+      "note": "16-ch04.md",
+      "files": [
+        "api/Dockerfile",
+        "web/Dockerfile"
+      ]
+    },
+    {
+      "order": 17,
+      "source_id": "ch09",
+      "section": "06. [심화] 소스·이미지·웹 프록시의 연결",
+      "title": "브라우저의 /api/count는 누가 받아서 어디로 보낼까?",
+      "note": "17-ch09.md",
+      "files": [
+        "k8s/10-web.yaml",
+        "web/default.conf.template",
+        "web/index.html"
+      ]
+    },
+    {
+      "order": 18,
+      "source_id": "ch12",
+      "section": "07. [심화] Gateway·StatefulSet·Job으로 확장하기",
+      "title": "Gateway와 HTTPRoute: 진입점·부모·백엔드의 연결",
+      "note": "18-ch12.md",
+      "files": [
+        "k8s/18-gateway.yaml"
+      ]
+    },
+    {
+      "order": 19,
+      "source_id": "ch16",
+      "section": "07. [심화] Gateway·StatefulSet·Job으로 확장하기",
+      "title": "StatefulSet의 고정된 이름은 데이터 복제를 뜻할까?",
+      "note": "19-ch16.md",
+      "files": [
+        "k8s/16-redis-statefulset.yaml"
+      ]
+    },
+    {
+      "order": 20,
+      "source_id": "ch18",
+      "section": "07. [심화] Gateway·StatefulSet·Job으로 확장하기",
+      "title": "Job이 끝났다는 것과 업무가 한 번 처리됐다는 것",
+      "note": "20-ch18.md",
+      "files": [
+        "k8s/15-jobs.yaml"
+      ]
+    },
+    {
+      "order": 21,
+      "source_id": "ch19",
+      "section": "08. [심화] 권한·통신·자원 정책",
+      "title": "Namespace·RBAC·NetworkPolicy는 서로 다른 문을 잠근다",
+      "note": "21-ch19.md",
+      "files": [
+        "k8s/17-namespace-guardrails.yaml",
+        "k8s/17-network-policy.yaml"
+      ]
+    }
+  ]
+}

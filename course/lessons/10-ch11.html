@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10강 · 같은 404도 출처가 다르다: Ingress 규칙과 애플리케이션 경로</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="10강-같은-404도-출처가-다르다-ingress-규칙과-애플리케이션-경로">10강 · 같은 404도 출처가 다르다: Ingress 규칙과 애플리케이션 경로</h1>
+<ol>
+<li>Service와 Ingress: 서비스 통신과 외부 접속 · 원본 자료 ID <code>ch11</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>정상 서비스와 Ingress Controller가 필요합니다. addons/README.md를 먼저 확인합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/10-ingress.yaml">k8s/10-ingress.yaml</a></li>
+<li><a href="../web/default.conf.template">web/default.conf.template</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard get ingressclass traefik
+kubectl --context kind-flowboard --namespace flowboard apply <span style="color: #666">-f</span> k8s/10-ingress.yaml
+kubectl --context kind-flowboard --namespace flowboard describe ingress flowboard-ingress
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>별도 터미널에서 traefik Service를 포워딩한 뒤 /, /api/count, 존재하지 않는 경로를 비교합니다. 서비스 port-forward 성공을 Ingress 성공으로 기록하지 않습니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard delete ingress flowboard-ingress --ignore<span style="color: #666">-not</span>-found
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="09-ch10.html">이전 강의</a> · <a href="11-ch13.html">다음 강의</a></p></html>

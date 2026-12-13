@@ -1,0 +1,47 @@
+# Chapter 12 실습용.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flowboard-redis-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flowboard-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flowboard-redis
+  template:
+    metadata:
+      labels:
+        app: flowboard-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: flowboard-redis-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flowboard-redis
+spec:
+  selector:
+    app: flowboard-redis
+  ports:
+    - port: 6379
+      targetPort: 6379

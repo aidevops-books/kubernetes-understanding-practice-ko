@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>08강 · 이름은 같은데 연결되지 않는다: Label과 Selector의 계약</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="08강-이름은-같은데-연결되지-않는다-label과-selector의-계약">08강 · 이름은 같은데 연결되지 않는다: Label과 Selector의 계약</h1>
+<ol>
+<li>Pod에서 Deployment까지: 실행과 선언적 관리 · 원본 자료 ID <code>ch07</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>정상 서비스를 구성한 상태에서 선택 관계를 읽습니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/09-service.yaml">k8s/09-service.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard get pods --show-labels
+kubectl --context kind-flowboard --namespace flowboard get service flowboard-api -o yaml
+kubectl --context kind-flowboard --namespace flowboard get endpointslices -l kubernetes.io/service-name=flowboard-api
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>Service selector와 Pod Label을 대조합니다. Deployment 자체의 Label만으로 Pod가 선택되지는 않습니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<p>변경 없음.</p>
+<p><a href="../README.html">전체 실습 안내</a> · <a href="07-ch06.html">이전 강의</a> · <a href="09-ch10.html">다음 강의</a></p></html>

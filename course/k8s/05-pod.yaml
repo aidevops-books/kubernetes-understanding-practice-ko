@@ -1,0 +1,16 @@
+# 05 lecture: isolated course image.
+# Build flowboard-api:1.0 from practice-project/api.
+# Load the dedicated image into the kind Nodes before applying.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flowboard-api
+  labels:
+    app: flowboard-api
+spec:
+  containers:
+    - name: api
+      image: flowboard-api:1.0
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 3000

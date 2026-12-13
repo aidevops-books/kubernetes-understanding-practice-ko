@@ -1,0 +1,23 @@
+# Chapter 7 실습용.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flowboard-api
+  labels:
+    app: flowboard-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flowboard-api
+  template:
+    metadata:
+      labels:
+        app: flowboard-api
+    spec:
+      containers:
+        - name: api
+          image: flowboard-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000

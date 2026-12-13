@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>13강 · 카운터는 어디에 남는가: Redis 명령에서 PVC까지</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="13강-카운터는-어디에-남는가-redis-명령에서-pvc까지">13강 · 카운터는 어디에 남는가: Redis 명령에서 PVC까지</h1>
+<ol>
+<li>저장·변경·복구: 서비스 흐름 완성 · 원본 자료 ID <code>ch15</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>Deployment Redis 모델을 사용합니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../api/server.js">api/server.js</a></li>
+<li><a href="../k8s/12-redis-pvc.yaml">k8s/12-redis-pvc.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard exec deployment/flowboard-redis -- redis-cli GET visit-count
+kubectl --context kind-flowboard --namespace flowboard exec deployment/flowboard-redis -- redis-cli SAVE
+kubectl --context kind-flowboard --namespace flowboard delete pod -l app=flowboard-redis
+kubectl --context kind-flowboard --namespace flowboard rollout status deployment/flowboard-redis --timeout=180s
+kubectl --context kind-flowboard --namespace flowboard exec deployment/flowboard-redis -- redis-cli GET visit-count
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>교체 전후 조회 값을 직접 기록해 비교합니다. 비교 사이 /api/count 호출은 값을 증가시키므로 피합니다. PVC는 삭제하지 않습니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>scripts/verify.ps1
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="12-ch14.html">이전 강의</a> · <a href="14-ch17.html">다음 강의</a></p></html>

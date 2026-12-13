@@ -6,3 +6,7 @@ __pycache__/
 backups/
 *.tar
 .DS_Store
+
+# Local lab runtime and credentials
+.local/
+*.kubeconfig

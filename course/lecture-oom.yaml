@@ -1,0 +1,32 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "lecture-oom",
+    "labels": {
+      "lecture-fault": "lecture-oom"
+    }
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "test",
+        "image": "flowboard-api:1.0",
+        "command": [
+          "node",
+          "-e",
+          "const b=[];setInterval(()=>b.push(Buffer.alloc(8*1024*1024,1)),10)"
+        ],
+        "resources": {
+          "limits": {
+            "memory": "40Mi"
+          },
+          "requests": {
+            "memory": "24Mi"
+          }
+        }
+      }
+    ],
+    "restartPolicy": "Never"
+  }
+}

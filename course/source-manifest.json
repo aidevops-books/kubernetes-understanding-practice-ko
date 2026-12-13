@@ -1,0 +1,405 @@
+{
+  "revision": "v1.6",
+  "course_order": [
+    "ch01",
+    "ch21",
+    "ch02",
+    "ch03",
+    "ch05",
+    "ch08",
+    "ch06",
+    "ch07",
+    "ch10",
+    "ch11",
+    "ch13",
+    "ch14",
+    "ch15",
+    "ch17",
+    "ch20",
+    "ch04",
+    "ch09",
+    "ch12",
+    "ch16",
+    "ch18",
+    "ch19"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "0568954765d79173f53177c3d302862269fc29530093fef9ba89635a04541a1e"
+    },
+    {
+      "path": "addons/README.html",
+      "sha256": "fc5b2a7090ebac6e7ac311e53713d7f11655e9fb5c5f2f0e1d706ebd9915a684"
+    },
+    {
+      "path": "addons/README.md",
+      "sha256": "8bae79732cc01a5ce0da7e3b66b8c161ffb08d87ac67fd8b91ee1add911e1e06"
+    },
+    {
+      "path": "addons/traefik.yaml",
+      "sha256": "7fd74f4b42f23d58343bc510c37a1c69c766a9d83ead56d62171c8fea8b5dd8d"
+    },
+    {
+      "path": "api/.dockerignore",
+      "sha256": "aafe250bf9848974352c080b37b772973612964a1e3f9df50fc37e967e4689f0"
+    },
+    {
+      "path": "api/Dockerfile",
+      "sha256": "ca016135eb009d99c039f23a3f102715b7453741ae8f514f32a9be91948cd13b"
+    },
+    {
+      "path": "api/Dockerfile.secure",
+      "sha256": "312dac912907c59f17ace7dd6141f2f2d5213794fbe1d1475a72bf002de5237e"
+    },
+    {
+      "path": "api/package.json",
+      "sha256": "8a5cd61c56c97caf4c02a6229f21ca0d5d35e737e8ecad1c0c1b9b6c6befd57c"
+    },
+    {
+      "path": "api/server.js",
+      "sha256": "bd0a1c26918587d6e7704bb58dc29351c96fa17316a4e6fa9862fe5bde89f7fd"
+    },
+    {
+      "path": "course-map.csv",
+      "sha256": "ff6bc3a842eb02038ba8ed42af6da7eae2c880306cfc1be31e5e8e681345e4a2"
+    },
+    {
+      "path": "course-map.json",
+      "sha256": "631687136d7589f30e45df5cadc539b2d910fe95bb3ce61cd63c0d5cbdabd72a"
+    },
+    {
+      "path": "cron-observe-patch.yaml",
+      "sha256": "1c873deadb724c24bed737ca7176d33ec9360de3201cf45ad3101fc13d164166"
+    },
+    {
+      "path": "cron-restore-patch.yaml",
+      "sha256": "ca997815494d8be697df020cc781537a71c890f7fad0aefd6e26ef71c46ff21b"
+    },
+    {
+      "path": "index.html",
+      "sha256": "637514598c7cc133933bd0b67cd19a55e985fe8806d3435f6e7bd7baf9263f87"
+    },
+    {
+      "path": "k8s/05-pod.yaml",
+      "sha256": "22b4834dc2c09c217f3444cc950931c1a8eda17aa53415a971dbf64f587afdc8"
+    },
+    {
+      "path": "k8s/07-deployment.yaml",
+      "sha256": "fb7414e1e1f49af118841aa45c3c25d5a775d209ff25e23c744dda3fd5d66927"
+    },
+    {
+      "path": "k8s/09-service.yaml",
+      "sha256": "f8ca9e3669a4721407175a51ae28313bc9ebf644601cb030710cad17588ed4b0"
+    },
+    {
+      "path": "k8s/10-ingress.yaml",
+      "sha256": "b66322789d6c7ffc147a4a0bf658a78054ad320664dce25e316c3abe8b7eae4d"
+    },
+    {
+      "path": "k8s/10-web.yaml",
+      "sha256": "c1c5016fe35e2f0e0f3f7c7572bef035b37d314b78a6284c7ba810aecb7bee20"
+    },
+    {
+      "path": "k8s/11-config.yaml",
+      "sha256": "3e773af0684ca5146e105d1d52c27bcfc1cef388a4a888433cd5a3683d7e63e7"
+    },
+    {
+      "path": "k8s/12-redis-pvc.yaml",
+      "sha256": "ac6e6649c20e022b6da79cfae9c05fbcbd196ee12f356f39c2bdb0d525fa9534"
+    },
+    {
+      "path": "k8s/13-api-operational.yaml",
+      "sha256": "063f0fd7265ce2c7d27fb9981db3d6528923df5099eb3c185301e9c4b282b030"
+    },
+    {
+      "path": "k8s/14-hpa-demo.yaml",
+      "sha256": "96ffe37f79b6600ac37a9aa45ae3077366df6bfb8ee0d02370fa303f6389c39b"
+    },
+    {
+      "path": "k8s/14-hpa.yaml",
+      "sha256": "2798702f35673a6a1f6e79df8a1e571488e35d29b685bb5d9bb7055acd89767b"
+    },
+    {
+      "path": "k8s/15-jobs.yaml",
+      "sha256": "4736f969d9859ad7fcebb5e723edb53cd28b7da53545f783cc8c7ac351558278"
+    },
+    {
+      "path": "k8s/16-redis-statefulset.yaml",
+      "sha256": "5607df10856e23458a760200bba53d7e43937b7e3658468aab8261a5e68e6c5f"
+    },
+    {
+      "path": "k8s/17-namespace-guardrails.yaml",
+      "sha256": "10e2f2195b311d979713021e29d45b35d1934a302cc62a32c9526664face10af"
+    },
+    {
+      "path": "k8s/17-network-policy.yaml",
+      "sha256": "39e464536585d11143623064350f5e5a73c9e9a707f97a344e4ab0c046f9d400"
+    },
+    {
+      "path": "k8s/18-gateway.yaml",
+      "sha256": "65cc75f35eb8edef779d35e60f3c4d79575473e99286425df28db32d39548ce3"
+    },
+    {
+      "path": "kind.yaml",
+      "sha256": "72f2389159e3e2b95d92a05338e45e3d24f4dff010e816ea50707366646e936b"
+    },
+    {
+      "path": "lecture-bad-port.yaml",
+      "sha256": "a1d033548f1f9e47cfc7fa93af3623bf484677fbcead1c4d35cecb7e704c9b2d"
+    },
+    {
+      "path": "lecture-image-error.yaml",
+      "sha256": "23b6ce5ad22e8eef4f4945aa1f9126cb5491179ad8955f38f3465248b749d27c"
+    },
+    {
+      "path": "lecture-oom.yaml",
+      "sha256": "e018c7bb2634bf478f701c078c8e62c6e778b8a815f0e6fc95204a77cfcc91b8"
+    },
+    {
+      "path": "lecture-scheduling.yaml",
+      "sha256": "177b1ee2ca10e3b6c80d9354a87bb59d9b8eac5f0c0f2ffb6bda04834a10c1b2"
+    },
+    {
+      "path": "lessons/01-ch01.html",
+      "sha256": "5f211ece95f1cf7fecdeacca23f0ff4d8ab5215dd180dbbab6e5c85d8eab18af"
+    },
+    {
+      "path": "lessons/01-ch01.md",
+      "sha256": "56776fc1b70f8be7c405ee08dab6c33cdf321ee603b642ad84b656c77416bc16"
+    },
+    {
+      "path": "lessons/02-ch21.html",
+      "sha256": "06cac079b47d3ba0fe81ba44cc22cbf3a81e93b228d6f19da01f28edab8a7c7b"
+    },
+    {
+      "path": "lessons/02-ch21.md",
+      "sha256": "f6dc7cb5f49aae511e712bed5ce069b948a217d6ba35c2ea92bc40e23781b379"
+    },
+    {
+      "path": "lessons/03-ch02.html",
+      "sha256": "b5f2667bd649bdcc6a0419e29f179006392a6ec31ff632f62adae4a702a8111e"
+    },
+    {
+      "path": "lessons/03-ch02.md",
+      "sha256": "714639b8343b3ec716facf99bbf8128d58ad9e63f07a35e0e9b90a9f24734c9e"
+    },
+    {
+      "path": "lessons/04-ch03.html",
+      "sha256": "2556da796ce86488ca320c982b9430833762aa9790f174ffdd137016cb988a8e"
+    },
+    {
+      "path": "lessons/04-ch03.md",
+      "sha256": "8c7f840d98e5eca6c365fdbef4b6c3a1d77a89ed18036e88e9fbb4dd0dd7ba3c"
+    },
+    {
+      "path": "lessons/05-ch05.html",
+      "sha256": "82fb0ec13f92e8a1e58896b21abb8a1e240fccf00e6f3f1eb2c5f945a3a6db81"
+    },
+    {
+      "path": "lessons/05-ch05.md",
+      "sha256": "2b893868222acc663fe08040e8077a27004476e5a3b4a8e34f68aa714448a84d"
+    },
+    {
+      "path": "lessons/06-ch08.html",
+      "sha256": "68a79ff3f5c264b24afb6b29fdb86ab4b2cb843a06bb997a3211a5ba19cb94a1"
+    },
+    {
+      "path": "lessons/06-ch08.md",
+      "sha256": "e17794f56597a9248682de4d15f84ea6fc5e2767eb3d3457d6db2cfcf155c7ab"
+    },
+    {
+      "path": "lessons/07-ch06.html",
+      "sha256": "f218af4d93def5720404279223d7b92868f46655549fcfa85e487097b8413754"
+    },
+    {
+      "path": "lessons/07-ch06.md",
+      "sha256": "317c1eee23949d5fdfaf38de2fd988adf23406c7e854b30e562c116a29cdf2f6"
+    },
+    {
+      "path": "lessons/08-ch07.html",
+      "sha256": "90fddae4cc2571871b0c1a639ddf30ce7329a994fb57b39723d5335c10182213"
+    },
+    {
+      "path": "lessons/08-ch07.md",
+      "sha256": "9c9066c4113a07c4b78f388bf8db9b0ae86676fae69616e56ff4d878d19bd38c"
+    },
+    {
+      "path": "lessons/09-ch10.html",
+      "sha256": "45c3773690a0166ba457fb6af6dce91f7d1336213122aa4e3a04f1f88df8e59c"
+    },
+    {
+      "path": "lessons/09-ch10.md",
+      "sha256": "0ee7cbef9c4cab23d1f3763033a15e3cab808f65c49f82e13dccfd4ed1104ff6"
+    },
+    {
+      "path": "lessons/10-ch11.html",
+      "sha256": "0f178d64e763a781b8756910da23eaf5089d0339b0e7b966117ed8adea4d3777"
+    },
+    {
+      "path": "lessons/10-ch11.md",
+      "sha256": "838674901f1d3254d86b368132faeb10d734be2157b83f742d7ae7ce367a79ff"
+    },
+    {
+      "path": "lessons/11-ch13.html",
+      "sha256": "647b863c2eaf9894b758f2793ddd0f571eb4962d7982f47cd0f1f9bf58d47bc3"
+    },
+    {
+      "path": "lessons/11-ch13.md",
+      "sha256": "55ded7db95cc2d2db9e7523316c71d9393a0f91872362b0c2af2084988122f5a"
+    },
+    {
+      "path": "lessons/12-ch14.html",
+      "sha256": "e406f6a57286acfe3a8e43cb08ac80c8d8c3faed6d63e4bd6e77584c5a7d57f6"
+    },
+    {
+      "path": "lessons/12-ch14.md",
+      "sha256": "c091426f03215b1a97a164140053460286fca64dff2a582577439b2df53fa19d"
+    },
+    {
+      "path": "lessons/13-ch15.html",
+      "sha256": "0f2f05c693148a0460ba8da624ba0b4e9eb3ae85e5c542fc1fb1152fbe986ccc"
+    },
+    {
+      "path": "lessons/13-ch15.md",
+      "sha256": "b53937be0c85ee7d94aee8ad89a39fb1d491a93ffc652a7d55757d9884f4cd44"
+    },
+    {
+      "path": "lessons/14-ch17.html",
+      "sha256": "59e1a51e1a813afd6fd47e00937e32fd136c1ed7035f615a2829cd85af0bd2d0"
+    },
+    {
+      "path": "lessons/14-ch17.md",
+      "sha256": "738418d39410aec438eb8f93a2c98a2fa55c97a27398672f90d13c114b33d3af"
+    },
+    {
+      "path": "lessons/15-ch20.html",
+      "sha256": "d0f626f54ead4f889c536bfd5252c67e3081b2d87b5b3384aa11bc666b332b55"
+    },
+    {
+      "path": "lessons/15-ch20.md",
+      "sha256": "1e5f1085a4b3c0fa9db0344d247434b806052a5556d9160843365adc7c944094"
+    },
+    {
+      "path": "lessons/16-ch04.html",
+      "sha256": "72428a687acf644a2749a3bc547de02b39c811042877f9f7cd888eeabfdb894b"
+    },
+    {
+      "path": "lessons/16-ch04.md",
+      "sha256": "a14ddaef5f6164ab563d395d7d8f6c46ad23358384a6191e80c6df1686bff99f"
+    },
+    {
+      "path": "lessons/17-ch09.html",
+      "sha256": "a24ed0870535029d44fd0f67c5bf0a68a855c72f67afd7adf1bcc3634da079bf"
+    },
+    {
+      "path": "lessons/17-ch09.md",
+      "sha256": "72375f156d7b2e25dd80630349b2f2e41e78ac287a9d5f0e9e9070969b2a5ec8"
+    },
+    {
+      "path": "lessons/18-ch12.html",
+      "sha256": "90c82afee423115fd720b03ae767cbd8454410283081537d7cdba9efe47850f0"
+    },
+    {
+      "path": "lessons/18-ch12.md",
+      "sha256": "94f9be1b8b25b13db441165c51f17f51d91fe694558104e7528e854355b57a6a"
+    },
+    {
+      "path": "lessons/19-ch16.html",
+      "sha256": "d382be8ea1ffd828b3f1dfcd9961f3be2d8bd3f3b0712bb53c67757eba665e9f"
+    },
+    {
+      "path": "lessons/19-ch16.md",
+      "sha256": "b07e12ae2ba02af755b1e7ad6be8370f7c75ac733ec678782fa234022d97a781"
+    },
+    {
+      "path": "lessons/20-ch18.html",
+      "sha256": "550e382cb7d5eeef3d520461361cc57e819a6de1ef32931285a1e3b5c1b0e962"
+    },
+    {
+      "path": "lessons/20-ch18.md",
+      "sha256": "9d8a8e85f69a6003084db06dd54ec9bd979a76335fa20c0f4289723f57232d2a"
+    },
+    {
+      "path": "lessons/21-ch19.html",
+      "sha256": "158a57fe09ee8739a107a970d385620b4ef44ac087ec51f13921b551a3acb292"
+    },
+    {
+      "path": "lessons/21-ch19.md",
+      "sha256": "ec247095d0ae9ed4f891b6816c37edba2db2c6a181a0095fdcb99909c58c4af7"
+    },
+    {
+      "path": "limit-defaults-pod.yaml",
+      "sha256": "20188452fc54864de8fa18b90cb1472162b84631dbf3e47c486b9c361c52f504"
+    },
+    {
+      "path": "limitrange-default-pod.yaml",
+      "sha256": "27487f288e7927cd1102c7b9dc2057d666e39d513843a41151e9332fc71bb865"
+    },
+    {
+      "path": "namespace.yaml",
+      "sha256": "ab9c4d67bbf60eaa706aed08db1d4fbcc23c2a0ad198352abee3fc8a7a2c74c6"
+    },
+    {
+      "path": "network-policy-probes.yaml",
+      "sha256": "0850f0b9a06c5f5c6fff22f4829affc6cda307a1aa7145251bdedbae480340e8"
+    },
+    {
+      "path": "quota-reject-pod.yaml",
+      "sha256": "60fae2deace220cb5d5b0480f59a426c23c0905759ffa4d31a1a83f4904520cf"
+    },
+    {
+      "path": "rbac-lecture.yaml",
+      "sha256": "1b671c43aaa23e77a99dd0afdff8434101e2192e3edc82e0753527c3d8f61ec2"
+    },
+    {
+      "path": "README.html",
+      "sha256": "637514598c7cc133933bd0b67cd19a55e985fe8806d3435f6e7bd7baf9263f87"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a6a800a0e3833898c8dd115e98243a538241d79e2fc9ea704aaa6e2635dd933a"
+    },
+    {
+      "path": "RUNBOOK.html",
+      "sha256": "f9467dd434d71f8c7345b4fd5bad1ec4723dbd74d4dcf25c7dbecf3034edaa5f"
+    },
+    {
+      "path": "RUNBOOK.md",
+      "sha256": "af8f73bbaf74f073804e1901d4e1cd60b935cacdbcf579e0a2b19c62797c492c"
+    },
+    {
+      "path": "scripts/common.ps1",
+      "sha256": "ac88f1691fbb6eb7bc73e5c99d6457f60e3ca514e2d6346b0e52834c03b6286a"
+    },
+    {
+      "path": "scripts/port-forward.ps1",
+      "sha256": "411f266206c20f68590615eb28aea2cd32a53aa37dd5487ccb6b284773cb693f"
+    },
+    {
+      "path": "scripts/service.ps1",
+      "sha256": "a2a502969e6dfe75b18a56966aeb0af76493ec6ad1b2d807f0ed3de2b78755f6"
+    },
+    {
+      "path": "scripts/setup.ps1",
+      "sha256": "67721ac9b5dd657e5a7a82321e3698a0bc177d98afe2419d5a2b19e53e519ff9"
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "sha256": "074a6010223bff2c3ea801b5986e3a968e11ee35ea65c7112c563cb716768e0a"
+    },
+    {
+      "path": "web/default.conf.template",
+      "sha256": "037037f496c032a38f3d02a6e30fad3ee2b6eaba20313e61e17a0b083ddb5e58"
+    },
+    {
+      "path": "web/Dockerfile",
+      "sha256": "a90be59ea11f78e46f32bc49eea3f95dc45ade208ba806ff3203150ed22b7ec0"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "8b97f1f4a96994d6bec2d2830f287ef32434af79020117a29947cd5a5575476b"
+    }
+  ],
+  "hash_basis": "Git blob bytes (before checkout line-ending conversion)"
+}

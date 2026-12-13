@@ -1,0 +1,17 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "lecture-defaults"
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "api",
+        "image": "flowboard-api:1.0",
+        "imagePullPolicy": "IfNotPresent"
+      }
+    ],
+    "restartPolicy": "Never"
+  }
+}

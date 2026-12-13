@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>19강 · StatefulSet의 고정된 이름은 데이터 복제를 뜻할까?</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="19강-statefulset의-고정된-이름은-데이터-복제를-뜻할까">19강 · StatefulSet의 고정된 이름은 데이터 복제를 뜻할까?</h1>
+<ol>
+<li>[심화] Gateway·StatefulSet·Job으로 확장하기 · 원본 자료 ID <code>ch16</code></li>
+</ol>
+<h2 id="시작-조건">시작 조건</h2>
+<p>13강의 Deployment PVC와 새 StatefulSet PVC는 다릅니다. 자동 데이터 이전을 기대하지 않습니다.</p>
+<p>명령은 실습 프로젝트 루트의 PowerShell에서 실행합니다. 아래는 실행 절차와 예상 확인 항목이며 실제 실행 결과를 미리 만들어 둔 문서가 아닙니다.</p>
+<h2 id="영상과-대조할-원본">영상과 대조할 원본</h2>
+<ul>
+<li><a href="../k8s/16-redis-statefulset.yaml">k8s/16-redis-statefulset.yaml</a></li>
+</ul>
+<h2 id="실행과-관측">실행과 관측</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>scripts/service.ps1 -RedisMode StatefulSet
+scripts/verify.ps1
+kubectl --context kind-flowboard --namespace flowboard get pod flowboard-redis-0 -o wide
+kubectl --context kind-flowboard --namespace flowboard exec flowboard-redis-0 -- redis-cli GET visit-count
+kubectl --context kind-flowboard --namespace flowboard delete pod flowboard-redis-0
+kubectl --context kind-flowboard --namespace flowboard rollout status statefulset/flowboard-redis --timeout=180s
+kubectl --context kind-flowboard --namespace flowboard exec flowboard-redis-0 -- redis-cli GET visit-count
+</code></pre></div>
+
+<h2 id="확인할-내용">확인할 내용</h2>
+<p>Pod의 안정적인 이름과 데이터 복제는 다릅니다. StatefulSet의 AOF와 개별 PVC를 확인하며 교체 전후 값을 대조합니다. Redis 실행 모델을 동시에 하나 이상 활성화하지 않습니다.</p>
+<h2 id="복구-정리">복구·정리</h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>scripts/service.ps1 -RedisMode Deployment
+scripts/verify.ps1
+</code></pre></div>
+
+<p><a href="../README.html">전체 실습 안내</a> · <a href="18-ch12.html">이전 강의</a> · <a href="20-ch18.html">다음 강의</a></p></html>
