@@ -31,7 +31,7 @@
 ### 노드의 실행 환경
 
 ```powershell
-& 'kubectl' '--context' 'kind-flowboard' '--namespace' 'lecture04-20261205' 'get' 'nodes' '-o' 'custom-columns=NAME:.metadata.name,KUBELET:.status.nodeInfo.kubeletVersion,RUNTIME:.status.nodeInfo.containerRuntimeVersion'
+& 'kubectl' '--kubeconfig' 'D:\SNW\MyProjects\EBook\production-kubernetes-master-manuscript-v1\tools\lecture\review\kubernetes04-flowboard-20261212\kubeconfig' '--context' 'kind-flowboard' 'get' 'nodes' '-o' 'custom-columns=NAME:.metadata.name,KUBELET:.status.nodeInfo.kubeletVersion,RUNTIME:.status.nodeInfo.containerRuntimeVersion'
 ```
 
 ## 05강 · ch05

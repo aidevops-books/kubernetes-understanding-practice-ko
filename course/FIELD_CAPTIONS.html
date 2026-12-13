@@ -1,0 +1,1317 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>강조 코드별 화면 설명</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="강조-코드별-화면-설명">강조 코드별 화면 설명</h1>
+<p>현재 강조 행의 전체 YAML 경로와 리소스 종류를 기준으로 표시하는 설명입니다. 같은 파일이라도 강조 행이 바뀌면 설명이 바뀝니다. 해석이 모호한 행은 설명을 표시하지 않습니다. 정적 슬라이드는 하단의 공통 설명을 생략하고, PPTX 노트와 아래 표에 필드별 설명을 제공합니다.</p>
+<table>
+<thead>
+<tr>
+<th>수강 순서</th>
+<th>자료 ID</th>
+<th>원본 파일·행</th>
+<th>YAML 경로</th>
+<th>화면 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:4</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:5</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Pod입니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:6</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:7</td>
+<td>metadata.name</td>
+<td>Pod 리소스 이름은 flowboard-api입니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:10</td>
+<td>spec</td>
+<td>Pod에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:13</td>
+<td>spec.containers.[].image</td>
+<td>컨테이너는 flowboard-api:1.0 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:14</td>
+<td>spec.containers.[].imagePullPolicy</td>
+<td>노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>ch05</td>
+<td>05-pod.yaml:16</td>
+<td>spec.containers.[].ports.[].containerPort</td>
+<td>컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Deployment입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:4</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:9</td>
+<td>spec.replicas</td>
+<td>유지하려는 Pod 수는 3개입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:10</td>
+<td>spec.selector</td>
+<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:11</td>
+<td>spec.selector.matchLabels</td>
+<td>Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:13</td>
+<td>spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:14</td>
+<td>spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:19</td>
+<td>spec.template.spec.containers.[].name</td>
+<td>Pod 내부의 컨테이너 이름은 api입니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:20</td>
+<td>spec.template.spec.containers.[].image</td>
+<td>컨테이너는 flowboard-api:1.0 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:21</td>
+<td>spec.template.spec.containers.[].imagePullPolicy</td>
+<td>노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>ch08</td>
+<td>07-deployment.yaml:23</td>
+<td>spec.template.spec.containers.[].ports.[].containerPort</td>
+<td>컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Deployment입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:4</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:9</td>
+<td>spec.replicas</td>
+<td>유지하려는 Pod 수는 3개입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:10</td>
+<td>spec.selector</td>
+<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:11</td>
+<td>spec.selector.matchLabels</td>
+<td>Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:13</td>
+<td>spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:14</td>
+<td>spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:19</td>
+<td>spec.template.spec.containers.[].name</td>
+<td>Pod 내부의 컨테이너 이름은 api입니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:20</td>
+<td>spec.template.spec.containers.[].image</td>
+<td>컨테이너는 flowboard-api:1.0 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:21</td>
+<td>spec.template.spec.containers.[].imagePullPolicy</td>
+<td>노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>ch06</td>
+<td>07-deployment.yaml:23</td>
+<td>spec.template.spec.containers.[].ports.[].containerPort</td>
+<td>컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ch07</td>
+<td>09-service.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ch07</td>
+<td>09-service.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Service입니다.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ch07</td>
+<td>09-service.yaml:8</td>
+<td>spec.selector</td>
+<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ch07</td>
+<td>09-service.yaml:10</td>
+<td>spec.ports</td>
+<td>Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ch07</td>
+<td>09-service.yaml:11</td>
+<td>spec.ports.[].port</td>
+<td>Service가 요청을 받는 포트는 80입니다.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ch07</td>
+<td>09-service.yaml:12</td>
+<td>spec.ports.[].targetPort</td>
+<td>Service 요청을 Pod의 3000번 포트로 전달합니다.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ch10</td>
+<td>09-service.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ch10</td>
+<td>09-service.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Service입니다.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ch10</td>
+<td>09-service.yaml:8</td>
+<td>spec.selector</td>
+<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ch10</td>
+<td>09-service.yaml:10</td>
+<td>spec.ports</td>
+<td>Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ch10</td>
+<td>09-service.yaml:11</td>
+<td>spec.ports.[].port</td>
+<td>Service가 요청을 받는 포트는 80입니다.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ch10</td>
+<td>09-service.yaml:12</td>
+<td>spec.ports.[].targetPort</td>
+<td>Service 요청을 Pod의 3000번 포트로 전달합니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Ingress입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:4</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:11</td>
+<td>spec.rules.[].http.paths.[].path</td>
+<td>요청 경로 /api의 매칭 조건입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:15</td>
+<td>spec.rules.[].http.paths.[].backend.service.name</td>
+<td>요청을 전달할 Service는 flowboard-api입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:18</td>
+<td>spec.rules.[].http.paths.[].path</td>
+<td>요청 경로 /health의 매칭 조건입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:22</td>
+<td>spec.rules.[].http.paths.[].backend.service.name</td>
+<td>요청을 전달할 Service는 flowboard-api입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:25</td>
+<td>spec.rules.[].http.paths.[].path</td>
+<td>요청 경로 /의 매칭 조건입니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ch11</td>
+<td>10-ingress.yaml:29</td>
+<td>spec.rules.[].http.paths.[].backend.service.name</td>
+<td>요청을 전달할 Service는 flowboard-web입니다.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ch13</td>
+<td>11-config.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ch13</td>
+<td>11-config.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 ConfigMap입니다.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ch13</td>
+<td>11-config.yaml:4</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ch13</td>
+<td>11-config.yaml:10</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ch13</td>
+<td>11-config.yaml:11</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Secret입니다.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ch14</td>
+<td>13-api-operational.yaml:38</td>
+<td>spec.template.spec.containers.[].livenessProbe</td>
+<td>실패 임계값을 넘으면 컨테이너 재시작을 요청합니다.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ch14</td>
+<td>13-api-operational.yaml:39</td>
+<td>spec.template.spec.containers.[].livenessProbe.httpGet</td>
+<td>경로와 포트를 지정해 HTTP Probe를 수행합니다.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ch14</td>
+<td>13-api-operational.yaml:40</td>
+<td>spec.template.spec.containers.[].livenessProbe.httpGet.path</td>
+<td>Probe의 HTTP 검사 경로는 /health입니다.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ch14</td>
+<td>13-api-operational.yaml:46</td>
+<td>spec.template.spec.containers.[].readinessProbe.httpGet.port</td>
+<td>Probe가 컨테이너의 3000번 포트에 요청합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 PersistentVolumeClaim입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:13</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:18</td>
+<td>spec.replicas</td>
+<td>유지하려는 Pod 수는 1개입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:19</td>
+<td>spec.selector</td>
+<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:20</td>
+<td>spec.selector.matchLabels</td>
+<td>Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:22</td>
+<td>spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:23</td>
+<td>spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:29</td>
+<td>spec.template.spec.containers.[].image</td>
+<td>컨테이너는 redis:7-alpine 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:30</td>
+<td>spec.template.spec.containers.[].volumeMounts</td>
+<td>컨테이너 경로와 Pod 볼륨을 연결합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:32</td>
+<td>spec.template.spec.containers.[].volumeMounts.[].mountPath</td>
+<td>컨테이너의 /data 경로에 볼륨을 연결합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:38</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:39</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Service입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:40</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:43</td>
+<td>spec.selector</td>
+<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:46</td>
+<td>spec.ports.[].port</td>
+<td>Service가 요청을 받는 포트는 6379입니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ch15</td>
+<td>12-redis-pvc.yaml:47</td>
+<td>spec.ports.[].targetPort</td>
+<td>Service 요청을 Pod의 6379번 포트로 전달합니다.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ch17</td>
+<td>14-hpa.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ch17</td>
+<td>14-hpa.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 HorizontalPodAutoscaler입니다.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ch17</td>
+<td>14-hpa.yaml:4</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ch17</td>
+<td>14-hpa.yaml:5</td>
+<td>metadata.name</td>
+<td>HorizontalPodAutoscaler 리소스 이름은 flowboard-api입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:7</td>
+<td>spec.replicas</td>
+<td>유지하려는 Pod 수는 2개입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:8</td>
+<td>spec.selector</td>
+<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:9</td>
+<td>spec.selector.matchLabels</td>
+<td>Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:11</td>
+<td>spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:12</td>
+<td>spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:13</td>
+<td>spec.template.metadata.labels</td>
+<td>새로 생성할 Pod에 붙이는 레이블입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:18</td>
+<td>spec.template.spec.containers.[].image</td>
+<td>컨테이너는 flowboard-web:1.0 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:19</td>
+<td>spec.template.spec.containers.[].imagePullPolicy</td>
+<td>노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:21</td>
+<td>spec.template.spec.containers.[].env.[].name</td>
+<td>컨테이너에 주입할 환경 변수 이름은 API_UPSTREAM입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:23</td>
+<td>spec.template.spec.containers.[].ports</td>
+<td>컨테이너가 사용하는 포트 정보 목록입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:24</td>
+<td>spec.template.spec.containers.[].ports.[].containerPort</td>
+<td>컨테이너 포트 80 선언이며 실제 리슨은 앱이 결정합니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:28</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:31</td>
+<td>spec.selector</td>
+<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:34</td>
+<td>spec.ports.[].port</td>
+<td>Service가 요청을 받는 포트는 80입니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ch09</td>
+<td>10-web.yaml:35</td>
+<td>spec.ports.[].targetPort</td>
+<td>Service 요청을 Pod의 80번 포트로 전달합니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:3</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:4</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Gateway입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:5</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:6</td>
+<td>metadata.name</td>
+<td>Gateway 리소스 이름은 flowboard-gateway입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:7</td>
+<td>spec</td>
+<td>Gateway에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:12</td>
+<td>spec.listeners.[].port</td>
+<td>Gateway 리스너가 사용할 포트는 8000입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:18</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:19</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 HTTPRoute입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:20</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:23</td>
+<td>spec.parentRefs</td>
+<td>이 Route를 연결할 부모 Gateway의 목록입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:30</td>
+<td>spec.rules.[].backendRefs</td>
+<td>요청을 전달할 백엔드 Service의 목록입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:37</td>
+<td>spec.rules.[].backendRefs</td>
+<td>요청을 전달할 백엔드 Service의 목록입니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ch12</td>
+<td>18-gateway.yaml:39</td>
+<td>spec.rules.[].backendRefs.[].port</td>
+<td>백엔드 Service의 80번 포트를 참조합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:3</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:4</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Service입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:5</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:8</td>
+<td>spec.selector</td>
+<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:10</td>
+<td>spec.ports</td>
+<td>Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:11</td>
+<td>spec.ports.[].port</td>
+<td>Service가 요청을 받는 포트는 6379입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:12</td>
+<td>spec.ports.[].targetPort</td>
+<td>Service 요청을 Pod의 6379번 포트로 전달합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:15</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:21</td>
+<td>spec.selector</td>
+<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:24</td>
+<td>spec.ports.[].port</td>
+<td>Service가 요청을 받는 포트는 6379입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:25</td>
+<td>spec.ports.[].targetPort</td>
+<td>Service 요청을 Pod의 6379번 포트로 전달합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:33</td>
+<td>spec.replicas</td>
+<td>유지하려는 Pod 수는 1개입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:34</td>
+<td>spec.selector</td>
+<td>StatefulSet이 관리할 Pod의 선택 조건입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:35</td>
+<td>spec.selector.matchLabels</td>
+<td>StatefulSet의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:37</td>
+<td>spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:38</td>
+<td>spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:39</td>
+<td>spec.template.metadata.labels</td>
+<td>새로 생성할 Pod에 붙이는 레이블입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:44</td>
+<td>spec.template.spec.containers.[].image</td>
+<td>컨테이너는 redis:7-alpine 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:47</td>
+<td>spec.template.spec.containers.[].ports.[].containerPort</td>
+<td>컨테이너 포트 6379 선언이며 실제 리슨은 앱이 결정합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:48</td>
+<td>spec.template.spec.containers.[].readinessProbe</td>
+<td>요청 처리 준비를 검사하며 실패 시 Service 대상에 반영합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:52</td>
+<td>spec.template.spec.containers.[].volumeMounts</td>
+<td>컨테이너 경로와 Pod 볼륨을 연결합니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ch16</td>
+<td>16-redis-statefulset.yaml:54</td>
+<td>spec.template.spec.containers.[].volumeMounts.[].mountPath</td>
+<td>컨테이너의 /data 경로에 볼륨을 연결합니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:3</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:4</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Job입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:5</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:6</td>
+<td>metadata.name</td>
+<td>Job 리소스 이름은 visit-report입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:7</td>
+<td>spec</td>
+<td>Job에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:11</td>
+<td>spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:12</td>
+<td>spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:13</td>
+<td>spec.template.metadata.labels</td>
+<td>새로 생성할 Pod에 붙이는 레이블입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:15</td>
+<td>spec.template.spec</td>
+<td>Job에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:17</td>
+<td>spec.template.spec.containers</td>
+<td>이 Pod에서 실행할 컨테이너 목록입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:18</td>
+<td>spec.template.spec.containers.[].name</td>
+<td>Pod 내부의 컨테이너 이름은 report입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:19</td>
+<td>spec.template.spec.containers.[].image</td>
+<td>컨테이너는 redis:7-alpine 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:35</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:36</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 CronJob입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:37</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:38</td>
+<td>metadata.name</td>
+<td>CronJob 리소스 이름은 redis-snapshot입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:39</td>
+<td>spec</td>
+<td>CronJob에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:46</td>
+<td>spec.jobTemplate.spec</td>
+<td>CronJob에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:48</td>
+<td>spec.jobTemplate.spec.template</td>
+<td>새 Pod를 만들 때 사용할 명세입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:49</td>
+<td>spec.jobTemplate.spec.template.metadata</td>
+<td>새 Pod에 붙일 식별 정보입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:50</td>
+<td>spec.jobTemplate.spec.template.metadata.labels</td>
+<td>새로 생성할 Pod에 붙이는 레이블입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:52</td>
+<td>spec.jobTemplate.spec.template.spec</td>
+<td>CronJob에 원하는 동작을 선언하는 본문입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:54</td>
+<td>spec.jobTemplate.spec.template.spec.containers</td>
+<td>이 Pod에서 실행할 컨테이너 목록입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:55</td>
+<td>spec.jobTemplate.spec.template.spec.containers.[].name</td>
+<td>Pod 내부의 컨테이너 이름은 snapshot입니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ch18</td>
+<td>15-jobs.yaml:56</td>
+<td>spec.jobTemplate.spec.template.spec.containers.[].image</td>
+<td>컨테이너는 redis:7-alpine 이미지를 실행합니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 Namespace입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:4</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:5</td>
+<td>metadata.name</td>
+<td>Namespace 리소스 이름은 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:9</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:10</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 ResourceQuota입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:11</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:13</td>
+<td>metadata.namespace</td>
+<td>이 항목이 속한 Namespace는 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:23</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:24</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 LimitRange입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:25</td>
+<td>metadata</td>
+<td>리소스 자체의 식별 정보를 묶습니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:26</td>
+<td>metadata.name</td>
+<td>LimitRange 리소스 이름은 dev-defaults입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:27</td>
+<td>metadata.namespace</td>
+<td>이 항목이 속한 Namespace는 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:38</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:39</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 ServiceAccount입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:42</td>
+<td>metadata.namespace</td>
+<td>이 항목이 속한 Namespace는 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:48</td>
+<td>metadata.namespace</td>
+<td>이 항목이 속한 Namespace는 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:54</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:58</td>
+<td>metadata.namespace</td>
+<td>이 항목이 속한 Namespace는 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:62</td>
+<td>subjects.[].namespace</td>
+<td>이 항목이 속한 Namespace는 flowboard-dev입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:65</td>
+<td>roleRef.kind</td>
+<td>권한을 참조할 리소스 종류는 Role입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:66</td>
+<td>roleRef.name</td>
+<td>권한 규칙을 가져올 Role은 pod-reader입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-network-policy.yaml:2</td>
+<td>apiVersion</td>
+<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-network-policy.yaml:3</td>
+<td>kind</td>
+<td>이 문서가 생성할 리소스 종류는 NetworkPolicy입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-network-policy.yaml:8</td>
+<td>spec.podSelector.matchLabels</td>
+<td>NetworkPolicy의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-network-policy.yaml:18</td>
+<td>spec.ingress.[].from.[].podSelector.matchLabels</td>
+<td>NetworkPolicy의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-network-policy.yaml:22</td>
+<td>spec.ingress.[].ports.[].port</td>
+<td>이 통신 규칙의 목적지 포트는 6379입니다.</td>
+</tr>
+</tbody>
+</table></html>

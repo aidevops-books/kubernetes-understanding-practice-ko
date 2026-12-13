@@ -77,6 +77,14 @@
       "sha256": "ca997815494d8be697df020cc781537a71c890f7fad0aefd6e26ef71c46ff21b"
     },
     {
+      "path": "FIELD_CAPTIONS.html",
+      "sha256": "54d5c00a8baa6db8b566699074709254094532b33595263c25f7326be06e1710"
+    },
+    {
+      "path": "FIELD_CAPTIONS.md",
+      "sha256": "f5bf78103f04f35429ad5e97911da5fe67df541b1e5cec44c0e21906f94922d7"
+    },
+    {
       "path": "FINAL_CHECKLIST.html",
       "sha256": "4c44f59c4ccc9c3c3972b99afa1897aba7f5e210382cd217865b1c6d59abab68"
     },
@@ -86,19 +94,19 @@
     },
     {
       "path": "FINAL_CHECKLIST.pdf",
-      "sha256": "b923d47a5f81b70674257ab2dd86beda892a44b9e7b5b0b88df4bd16419efa0e"
+      "sha256": "ae2c97cdb6c46bc46e81351007a8d05272bd59f3f59ee488e513439c04b7dcc6"
     },
     {
       "path": "HISTORICAL_COMMANDS.html",
-      "sha256": "dc1d03483a2781a57f10a12a04213dad63f07f13fc28ae1daff10c82b5f4ed2d"
+      "sha256": "37b27e6a6284a01e0bfb729f42405289c2a18b389356581c442d7bea7704a7f7"
     },
     {
       "path": "HISTORICAL_COMMANDS.md",
-      "sha256": "8f5096ef6193266e030697d78cbc926e0373b7055191697bdd6f47c6c205fd6e"
+      "sha256": "e7bd4dc9cb28a02c7da1c2cde9cb7ce7005a35ca570786a437b73918effdcaf1"
     },
     {
       "path": "index.html",
-      "sha256": "54da37f014d54a45d056293ca71bdfc4053ab9df7ed2ead19ed3f5bcf0d693d0"
+      "sha256": "83c46a39bfe378466d9aff0378015a2202e627446fc60131d3adb906e4be3bd1"
     },
     {
       "path": "JOB_FAILURE_COMPARISON.html",
@@ -118,7 +126,7 @@
     },
     {
       "path": "k8s/09-service.yaml",
-      "sha256": "f8ca9e3669a4721407175a51ae28313bc9ebf644601cb030710cad17588ed4b0"
+      "sha256": "74170ef1e34f8dcbf709df6326b20baae5ed2f2070c7b5a11705ad989971412c"
     },
     {
       "path": "k8s/10-ingress.yaml",
@@ -398,11 +406,11 @@
     },
     {
       "path": "QUIZ_WORKBOOK.html",
-      "sha256": "a91377bf45d6ca0feffa02c702ab54736d02c5ec0cacf93c064817af0d837ee9"
+      "sha256": "b0e16987e913c1941f235f98f353771774daa0e3e799caf0e64acc18d1b64e3e"
     },
     {
       "path": "QUIZ_WORKBOOK.md",
-      "sha256": "090e7c5402235fcfbb400c385e17fbd070655693719585e4fa3f13cc9fdb7c3b"
+      "sha256": "13da00a026f475d78ba9e9cee63286aa143dbbec464c61f205cd5e90b9009a5a"
     },
     {
       "path": "quota-reject-pod.yaml",
@@ -414,11 +422,11 @@
     },
     {
       "path": "README.html",
-      "sha256": "54da37f014d54a45d056293ca71bdfc4053ab9df7ed2ead19ed3f5bcf0d693d0"
+      "sha256": "83c46a39bfe378466d9aff0378015a2202e627446fc60131d3adb906e4be3bd1"
     },
     {
       "path": "README.md",
-      "sha256": "efe6458fdf465e4d1d39fe20f6b1a1d825fd39b419c69b622ab80357bca3163c"
+      "sha256": "32629712f5f58f3ee0063123ccfce6372913b58167b3ca3818ebc64d2a3a67bf"
     },
     {
       "path": "RUNBOOK.html",
@@ -450,11 +458,11 @@
     },
     {
       "path": "TECHNICAL_GUIDE.html",
-      "sha256": "eeae1a9f939cfbe10dedecfcf54d4ef66d016d09c0e47e0be373cea34c8f4ae0"
+      "sha256": "c1533a9088b5ba2f79a6269852a8ec50d3b81ca41f399e47a1663dcefacd409a"
     },
     {
       "path": "TECHNICAL_GUIDE.md",
-      "sha256": "d013aad2b06b444bdc5479aad550f10eb953142125fd7404ef3a0ced5a12973b"
+      "sha256": "cf07195d7a4eaa0195b7e29fb850ee809976cc40ee73cea629eea2da69666e2b"
     },
     {
       "path": "web/default.conf.template",

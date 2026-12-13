@@ -15,6 +15,15 @@ Docker Host 안에서 kind Node가 컨테이너로 실행되고, 각 Node 안에
 
 과거 출력의 Namespace·UID·IP·시각을 현재 환경의 실행 결과로 바꾸어 읽지 않습니다. 현재 실행 명령은 `lessons/`와 이 문서를 사용합니다. 과거 화면의 축약 명령은 `HISTORICAL_COMMANDS.md`에 실제 실행 인수와 함께 제공합니다.
 
+Node는 클러스터 범위의 자원입니다. Namespace 옵션 없이 조회하며, 영상에서 사용하는 전체 출력 옵션은 다음과 같습니다. 별도 kubeconfig를 사용하면 `--kubeconfig <자신의 파일>`을 함께 지정합니다.
+
+```powershell
+kubectl --context kind-flowboard get nodes -o `
+  'custom-columns=NAME:.metadata.name,KUBELET:.status.nodeInfo.kubeletVersion,RUNTIME:.status.nodeInfo.containerRuntimeVersion'
+```
+
+코드 화면의 하단 설명은 현재 강조 행에 맞추어 바뀝니다. [강조 코드별 설명표](FIELD_CAPTIONS.md)에서 전체 YAML 경로와 설명을 대조할 수 있습니다. 정적 슬라이드는 공통 하단 문구를 생략하고 PPTX 노트와 코드 가이드에서 필드별 설명을 제공합니다.
+
 ## YAML 검증과 세 가지 포트
 
 `--dry-run=client`는 클라이언트에서 요청을 준비하고 기본 구조를 확인합니다. `--dry-run=server`는 서버에 보내 API 검증·Admission 처리를 거치지만 객체를 저장하지 않습니다. 두 방식 모두 프로그램 정상 실행·통신·데이터 유지의 증거는 아닙니다.

@@ -76,3 +76,5 @@ Pod Running, Ready, Service Endpoint, HTTP 응답, 저장 데이터는 각각 �
 - [Pod UID와 저장 값 실제 비교](PERSISTENCE_COMPARISON.md)
 
 - [정책 강의 내부 챕터](POLICY_CHAPTERS.md)
+
+- [강조 코드별 화면 설명](FIELD_CAPTIONS.md)

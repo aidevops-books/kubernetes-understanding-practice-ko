@@ -1,4 +1,4 @@
-# Chapter 9 실습용.
+# FlowBoard API Service
 apiVersion: v1
 kind: Service
 metadata:

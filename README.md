@@ -67,3 +67,4 @@ Copyright © 2026 John Bae
 - [상황 문제 모음](course/QUIZ_WORKBOOK.md)
 - [정책 강의 내부 챕터](course/POLICY_CHAPTERS.md)
 - [최종 성취도 체크리스트](course/FINAL_CHECKLIST.md) · [PDF](course/FINAL_CHECKLIST.pdf)
+- [강조 코드별 화면 설명과 YAML 전체 경로](course/FIELD_CAPTIONS.md)
