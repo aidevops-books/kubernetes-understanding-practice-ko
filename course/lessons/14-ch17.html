@@ -19,7 +19,7 @@ kubectl --context kind-flowboard --namespace flowboard describe hpa flowboard-ap
 </code></pre></div>
 
 <h2 id="확인할-내용">확인할 내용</h2>
-<p>averageUtilization 70은 CPU requests 대비 사용률입니다. 예시 200m의 70%는 140m입니다. 실제 운영 YAML의 requests 값은 250m이므로 그 조건과 혼동하지 않습니다. 실제 지표가 없으면 자동 확장 성공으로 판단하지 않습니다. 롤백은 이전 revision이 있을 때만 수행합니다.</p>
+<p>averageUtilization 70은 CPU requests 대비 사용률입니다. 예시 250m의 70%는 175m입니다. 실제 운영 YAML의 requests 값은 250m이므로 그 조건과 혼동하지 않습니다. 실제 지표가 없으면 자동 확장 성공으로 판단하지 않습니다. 롤백은 이전 revision이 있을 때만 수행합니다.</p>
 <h2 id="복구-정리">복구·정리</h2>
 <div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>kubectl --context kind-flowboard --namespace flowboard delete hpa flowboard-api --ignore<span style="color: #666">-not</span>-found
 scripts/service.ps1

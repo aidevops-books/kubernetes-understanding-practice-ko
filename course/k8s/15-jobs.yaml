@@ -54,4 +54,5 @@ spec:
           containers:
             - name: snapshot
               image: redis:7-alpine
-              command: ["redis-cli", "-h", "flowboard-redis", "SAVE"]
+              command: ["redis-cli", "-e", "-h",
+                        "flowboard-redis", "SAVE"]

@@ -220,7 +220,7 @@ curl.exe -i --max-time 5 http://127.0.0.1:18080/api/count
 </table>
 <p>Pod 교체 전후 UID가 달라졌는지와 저장 값이 같은지를 모두 확인합니다. Deployment Redis와 StatefulSet Redis는 다른 PVC를 사용하므로 전환 시 데이터가 자동 이전되지 않습니다. StatefulSet만으로 Redis 고가용성이 완성되지 않습니다.</p>
 <h2 id="hpa와-롤백">HPA와 롤백</h2>
-<p>CPU 사용률은 노드 전체가 아니라 Pod CPU 요청량을 기준으로 계산합니다. 이 예제의 API 컨테이너 requests는 200m이므로 70%는 140m입니다. 요청량이 100m인 별도 예라면 사용량 50m·70m·150m은 각각 50%·70%·150%입니다. 여러 컨테이너의 Resource 지표는 컨테이너별 requests와 Pod 합산 범위를 함께 확인합니다. CPU requests와 Metrics Server 등의 메트릭 제공 구성이 필요합니다. <code>&lt;unknown&gt;</code>은 확장 성공이 아닙니다. Deployment 롤백은 Pod 템플릿을 되돌리는 동작이며 외부 데이터·ConfigMap 내용·DB 스키마까지 자동 복원하지 않습니다.</p>
+<p>CPU 사용률은 노드 전체가 아니라 Pod CPU 요청량을 기준으로 계산합니다. 이 예제의 API 컨테이너 requests는 250m이므로 70%는 175m입니다. 요청량이 100m인 별도 예라면 사용량 50m·70m·150m은 각각 50%·70%·150%입니다. 여러 컨테이너의 Resource 지표는 컨테이너별 requests와 Pod 합산 범위를 함께 확인합니다. CPU requests와 Metrics Server 등의 메트릭 제공 구성이 필요합니다. <code>&lt;unknown&gt;</code>은 확장 성공이 아닙니다. Deployment 롤백은 Pod 템플릿을 되돌리는 동작이며 외부 데이터·ConfigMap 내용·DB 스키마까지 자동 복원하지 않습니다.</p>
 <h2 id="job-완료와-업무-성공">Job 완료와 업무 성공</h2>
 <p><code>k8s/15-jobs.yaml</code>은 <code>set -eu</code>, <code>redis-cli -e</code>, 실패 처리와 값 검증을 사용합니다. Redis 조회 실패·키 누락·비숫자 값이면 성공 보고서를 출력하지 않고 실패합니다. 방문 횟수가 음수가 아닌 정수라는 실습의 업무 조건입니다. 재시도·중복 실행을 고려한 업무 멱등성은 별도 설계합니다. <code>concurrencyPolicy: Forbid</code>는 같은 CronJob의 일정 중복 실행을 제한하지만 모든 중복 처리나 정확히 한 번 실행을 보장하지 않습니다.</p>
 <h2 id="networkpolicy와-종료-코드">NetworkPolicy와 종료 코드</h2>

@@ -78,11 +78,11 @@
     },
     {
       "path": "FIELD_CAPTIONS.html",
-      "sha256": "54d5c00a8baa6db8b566699074709254094532b33595263c25f7326be06e1710"
+      "sha256": "d8e7f22bb5604d977de7c12adc6f73829d1e426358773fb55b2572f75e40d814"
     },
     {
       "path": "FIELD_CAPTIONS.md",
-      "sha256": "f5bf78103f04f35429ad5e97911da5fe67df541b1e5cec44c0e21906f94922d7"
+      "sha256": "d92e2fe7e731a371a64ddfe662f00e6546cd116801656965a2c2b1d885b75ee5"
     },
     {
       "path": "FINAL_CHECKLIST.html",
@@ -94,7 +94,7 @@
     },
     {
       "path": "FINAL_CHECKLIST.pdf",
-      "sha256": "ae2c97cdb6c46bc46e81351007a8d05272bd59f3f59ee488e513439c04b7dcc6"
+      "sha256": "292c13c11fa4a5806274189f9f328e70d2f386f4eb3c2bd8584dd0c57fa5ea4e"
     },
     {
       "path": "HISTORICAL_COMMANDS.html",
@@ -105,8 +105,16 @@
       "sha256": "e7bd4dc9cb28a02c7da1c2cde9cb7ce7005a35ca570786a437b73918effdcaf1"
     },
     {
+      "path": "HPA_EXPERIMENTS.html",
+      "sha256": "357c201112398612cfa7b6c80c9dbd24c4a966c07eaccdce7ea97f10b565edb4"
+    },
+    {
+      "path": "HPA_EXPERIMENTS.md",
+      "sha256": "fea7376d463c00b44ae948e49ff40d41d497a857e7a0ad1f83c2b4d9988bf0a8"
+    },
+    {
       "path": "index.html",
-      "sha256": "83c46a39bfe378466d9aff0378015a2202e627446fc60131d3adb906e4be3bd1"
+      "sha256": "86362f827cbed6e8ede4d3f4a41e741fee857963d466826fb8a9ccb9c4e149f9"
     },
     {
       "path": "JOB_FAILURE_COMPARISON.html",
@@ -158,7 +166,7 @@
     },
     {
       "path": "k8s/15-jobs.yaml",
-      "sha256": "d704eb9b7f78466f83429f400c961ed76bf8aa13034993dd11b1001ad1bac605"
+      "sha256": "697a7a050b7ec92064292482b932a74818affbbb7e2ea3679789b607765fae08"
     },
     {
       "path": "k8s/16-redis-statefulset.yaml",
@@ -302,11 +310,11 @@
     },
     {
       "path": "lessons/14-ch17.html",
-      "sha256": "f584d42ff3b98752fba1e05301d781b3113a2356b3a2037de49f400628737d7f"
+      "sha256": "7e3c2e66e296020a9a45d659457d2c6508d7362e1cf3465e3acb73cb83b50853"
     },
     {
       "path": "lessons/14-ch17.md",
-      "sha256": "4a124bfbf1009c7741554d85bb795f0d78e5eff0e734c2ec72ef3f422a2ca84f"
+      "sha256": "6a39c785fa58d921ec6a68f254d1c7381612d0211a2d1f27f6555588e41941a4"
     },
     {
       "path": "lessons/15-ch20.html",
@@ -422,11 +430,11 @@
     },
     {
       "path": "README.html",
-      "sha256": "83c46a39bfe378466d9aff0378015a2202e627446fc60131d3adb906e4be3bd1"
+      "sha256": "86362f827cbed6e8ede4d3f4a41e741fee857963d466826fb8a9ccb9c4e149f9"
     },
     {
       "path": "README.md",
-      "sha256": "32629712f5f58f3ee0063123ccfce6372913b58167b3ca3818ebc64d2a3a67bf"
+      "sha256": "572b5cf0e060e6cd2b27f1f13e562072b89f2275132a2b970792b83e99e65f13"
     },
     {
       "path": "RUNBOOK.html",
@@ -457,12 +465,20 @@
       "sha256": "074a6010223bff2c3ea801b5986e3a968e11ee35ea65c7112c563cb716768e0a"
     },
     {
+      "path": "SNAPSHOT_VERIFICATION.html",
+      "sha256": "4cd5f0a69daed7b432e4fa55639f288cb408ffb1d5cbee86b4e3e12c37c33b80"
+    },
+    {
+      "path": "SNAPSHOT_VERIFICATION.md",
+      "sha256": "6d7d483b901f3b88998ae7057c2c3f0821aca0cf0928f7413b6dfc693888346f"
+    },
+    {
       "path": "TECHNICAL_GUIDE.html",
-      "sha256": "c1533a9088b5ba2f79a6269852a8ec50d3b81ca41f399e47a1663dcefacd409a"
+      "sha256": "b2ac437806e1ce44b01ee713f98a22b5535ef341eb8c80cabe591b30172377ed"
     },
     {
       "path": "TECHNICAL_GUIDE.md",
-      "sha256": "cf07195d7a4eaa0195b7e29fb850ee809976cc40ee73cea629eea2da69666e2b"
+      "sha256": "cd61c5b4f4d55e52bcf211e4bbd3a3dbb651b191d87c4b1768f39928f088f7d9"
     },
     {
       "path": "web/default.conf.template",

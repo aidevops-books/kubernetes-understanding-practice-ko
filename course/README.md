@@ -78,3 +78,7 @@ Pod Running, Ready, Service Endpoint, HTTP 응답, 저장 데이터는 각각 �
 - [정책 강의 내부 챕터](POLICY_CHAPTERS.md)
 
 - [강조 코드별 화면 설명](FIELD_CAPTIONS.md)
+
+- [HPA 70%·60% 실험 구분과 사용률 계산](HPA_EXPERIMENTS.md)
+
+- [CronJob SAVE 오류 전파 실제 검증](SNAPSHOT_VERIFICATION.md)

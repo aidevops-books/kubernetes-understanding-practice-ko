@@ -68,3 +68,6 @@ Copyright © 2026 John Bae
 - [정책 강의 내부 챕터](course/POLICY_CHAPTERS.md)
 - [최종 성취도 체크리스트](course/FINAL_CHECKLIST.md) · [PDF](course/FINAL_CHECKLIST.pdf)
 - [강조 코드별 화면 설명과 YAML 전체 경로](course/FIELD_CAPTIONS.md)
+
+- [HPA 기본 70%와 별도 실험 60% 구분](course/HPA_EXPERIMENTS.md)
+- [CronJob SAVE 오류 전파 실제 검증](course/SNAPSHOT_VERIFICATION.md)

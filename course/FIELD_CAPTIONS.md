@@ -176,13 +176,15 @@
 |21|ch19|17-namespace-guardrails.yaml:25|metadata|리소스 자체의 식별 정보를 묶습니다.|
 |21|ch19|17-namespace-guardrails.yaml:26|metadata.name|LimitRange 리소스 이름은 dev-defaults입니다.|
 |21|ch19|17-namespace-guardrails.yaml:27|metadata.namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|
-|21|ch19|17-namespace-guardrails.yaml:38|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
+|21|ch19|17-namespace-guardrails.yaml:29|spec.limits|LimitRange의 리소스 제한과 기본값을 정의합니다.|
+|21|ch19|17-namespace-guardrails.yaml:38|apiVersion|ServiceAccount에 적용할 Kubernetes API 버전입니다.|
 |21|ch19|17-namespace-guardrails.yaml:39|kind|이 문서가 생성할 리소스 종류는 ServiceAccount입니다.|
 |21|ch19|17-namespace-guardrails.yaml:42|metadata.namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|
 |21|ch19|17-namespace-guardrails.yaml:48|metadata.namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|
 |21|ch19|17-namespace-guardrails.yaml:54|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
 |21|ch19|17-namespace-guardrails.yaml:58|metadata.namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|
 |21|ch19|17-namespace-guardrails.yaml:62|subjects.[].namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|
+|21|ch19|17-namespace-guardrails.yaml:63|roleRef|RoleBinding이 참조할 권한 정의의 종류와 이름입니다.|
 |21|ch19|17-namespace-guardrails.yaml:65|roleRef.kind|권한을 참조할 리소스 종류는 Role입니다.|
 |21|ch19|17-namespace-guardrails.yaml:66|roleRef.name|권한 규칙을 가져올 Role은 pod-reader입니다.|
 |21|ch19|17-network-policy.yaml:2|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|

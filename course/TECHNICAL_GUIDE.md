@@ -101,7 +101,7 @@ Pod 교체 전후 UID가 달라졌는지와 저장 값이 같은지를 모두 �
 
 ## HPA와 롤백
 
-CPU 사용률은 노드 전체가 아니라 Pod CPU 요청량을 기준으로 계산합니다. 이 예제의 API 컨테이너 requests는 200m이므로 70%는 140m입니다. 요청량이 100m인 별도 예라면 사용량 50m·70m·150m은 각각 50%·70%·150%입니다. 여러 컨테이너의 Resource 지표는 컨테이너별 requests와 Pod 합산 범위를 함께 확인합니다. CPU requests와 Metrics Server 등의 메트릭 제공 구성이 필요합니다. `<unknown>`은 확장 성공이 아닙니다. Deployment 롤백은 Pod 템플릿을 되돌리는 동작이며 외부 데이터·ConfigMap 내용·DB 스키마까지 자동 복원하지 않습니다.
+CPU 사용률은 노드 전체가 아니라 Pod CPU 요청량을 기준으로 계산합니다. 이 예제의 API 컨테이너 requests는 250m이므로 70%는 175m입니다. 요청량이 100m인 별도 예라면 사용량 50m·70m·150m은 각각 50%·70%·150%입니다. 여러 컨테이너의 Resource 지표는 컨테이너별 requests와 Pod 합산 범위를 함께 확인합니다. CPU requests와 Metrics Server 등의 메트릭 제공 구성이 필요합니다. `<unknown>`은 확장 성공이 아닙니다. Deployment 롤백은 Pod 템플릿을 되돌리는 동작이며 외부 데이터·ConfigMap 내용·DB 스키마까지 자동 복원하지 않습니다.
 
 ## Job 완료와 업무 성공
 

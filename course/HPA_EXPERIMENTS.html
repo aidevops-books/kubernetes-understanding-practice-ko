@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HPA 기본 설정과 별도 실험</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="hpa-기본-설정과-별도-실험">HPA 기본 설정과 별도 실험</h1>
+<p>현재 수강 순서 14강 · 원본 자료 ID ch17입니다. 두 HPA는 서로 다른 실험 자원입니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>FlowBoard HPA</th>
+<th>별도 동작 확인 실험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>파일</td>
+<td>k8s/14-hpa.yaml</td>
+<td>k8s/14-hpa-demo.yaml</td>
+</tr>
+<tr>
+<td>대상</td>
+<td>flowboard-api</td>
+<td>lecture04-hpa-demo</td>
+</tr>
+<tr>
+<td>CPU requests</td>
+<td>250m</td>
+<td>10m</td>
+</tr>
+<tr>
+<td>목표 사용률</td>
+<td>70%</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>CPU limits</td>
+<td>500m</td>
+<td>40m</td>
+</tr>
+<tr>
+<td>복제본 범위</td>
+<td>2~10개</td>
+<td>1~2개</td>
+</tr>
+</tbody>
+</table>
+<p>사용률 계산 예시는 <code>40m / 10m × 100 = 400%</code>입니다. 노드 전체 CPU 비율이 아니라 요청량 대비 사용률입니다. 영상에서 사용한 과거 실제 HPA 기록에도 사용량 40m·사용률 400%·목표 60%·현재/희망 복제본 2·최대 복제본 2가 있습니다. 이번에는 그 기록과 소스의 값을 대조했으며 HPA 자동 확장을 새로 실행했다고 기록하지 않습니다. 기본 FlowBoard의 70% 설정을 별도 실험의 60%로 혼동하지 않습니다.</p></html>

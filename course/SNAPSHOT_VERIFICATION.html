@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CronJob SAVE 오류 전파 실제 검증</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="cronjob-save-오류-전파-실제-검증">CronJob SAVE 오류 전파 실제 검증</h1>
+<p>현재 수강 순서 20강 · 원본 자료 ID ch18입니다. <code>k8s/15-jobs.yaml</code>의 CronJob jobTemplate로 별도 Job을 직접 생성해 컨테이너 종료 코드와 Job 상태를 확인했습니다. 일정에 따른 자동 실행을 이번에 다시 검증한 것은 아닙니다.</p>
+<p>SAVE는 동기식 스냅샷 명령입니다. 데이터 규모와 요청 지연을 고려해 백업 방식을 선택하며, BGSAVE도 명령 접수와 저장 완료를 구분합니다.</p>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>Job 완료</th>
+<th>컨테이너 종료 코드</th>
+<th>로그 조회 종료 코드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normal</td>
+<td>True</td>
+<td>[0]</td>
+<td>0</td>
+</tr>
+<tr>
+<td>redis-error</td>
+<td>False</td>
+<td>[1]</td>
+<td>0</td>
+</tr>
+<tr>
+<td>connection-error</td>
+<td>False</td>
+<td>[1]</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>정상 SAVE는 OK와 Job 완료를 확인했습니다. Redis 오류 응답·접속 실패는 컨테이너 종료 코드 1과 Job 실패로 이어졌습니다. 같은 오류 응답을 -e 없는 CLI로 조회하면 종료 코드 0이 나오는 기존 동작도 실제 확인했습니다. <code>redis-cli -e</code>는 Redis 오류 응답을 실패 종료 코드로 전달합니다. 실패한 Job의 로그도 조회 명령 자체는 종료 코드 0일 수 있으므로 두 상태를 구분합니다.</p>
+<p>API·Redis 전체 장애 실험이나 기존 저장 데이터 삭제를 수행하지 않았습니다. 오류 응답 실험은 별도 Redis Pod로 격리하고 시험 Pod를 정리했습니다.</p></html>
