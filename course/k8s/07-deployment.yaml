@@ -1,4 +1,4 @@
-# Chapter 7 실습용.
+# FlowBoard API를 배포하는 Deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:

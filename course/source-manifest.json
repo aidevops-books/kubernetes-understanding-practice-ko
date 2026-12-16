@@ -114,7 +114,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "86362f827cbed6e8ede4d3f4a41e741fee857963d466826fb8a9ccb9c4e149f9"
+      "sha256": "198e81e8a51be47cb34a083df01587d6c86ef841febd58507ee15f900931a466"
     },
     {
       "path": "JOB_FAILURE_COMPARISON.html",
@@ -130,7 +130,7 @@
     },
     {
       "path": "k8s/07-deployment.yaml",
-      "sha256": "fb7414e1e1f49af118841aa45c3c25d5a775d209ff25e23c744dda3fd5d66927"
+      "sha256": "529193d0316550e4f7769ff5d8a76da68e186aac4056fe8b3043c2836e307122"
     },
     {
       "path": "k8s/09-service.yaml",
@@ -246,19 +246,19 @@
     },
     {
       "path": "lessons/06-ch08.html",
-      "sha256": "98069873ec43f1051dfde7a80dbc64be260bc75f8ca663d29c3d3720c05e6674"
+      "sha256": "607701016addd688ac86681b3095b7d3ba35717fa146aa4ad1ceec0a708eb43e"
     },
     {
       "path": "lessons/06-ch08.md",
-      "sha256": "2de040fcf331fca6c59327cf0226d5f6cf23753d7776d618ccaa8b154423e1ec"
+      "sha256": "11a5c64d7eaf700412ed3d91de7ce4144987e78624647cce3c55733862824392"
     },
     {
       "path": "lessons/07-ch06.html",
-      "sha256": "73eee7c162f9ce9869a9171ad9f279b9fd648b1f9d32ec70f57517a3062cc389"
+      "sha256": "092899215773d6a0733eea6a983b6f825c6e41b2b12f5b8aef07105a661e5aea"
     },
     {
       "path": "lessons/07-ch06.md",
-      "sha256": "ecde00c435ead17eaf359a6c10ed9953254d076a1e748f9c3c37430cd250685f"
+      "sha256": "63853bac946b456b7530aea66067353b85f6a7f281ec8ae0102cafcb33aed799"
     },
     {
       "path": "lessons/08-ch07.html",
@@ -430,11 +430,11 @@
     },
     {
       "path": "README.html",
-      "sha256": "86362f827cbed6e8ede4d3f4a41e741fee857963d466826fb8a9ccb9c4e149f9"
+      "sha256": "198e81e8a51be47cb34a083df01587d6c86ef841febd58507ee15f900931a466"
     },
     {
       "path": "README.md",
-      "sha256": "572b5cf0e060e6cd2b27f1f13e562072b89f2275132a2b970792b83e99e65f13"
+      "sha256": "9c24c999cb052a5c798cdb42f0556f1cf1dcd3bcde679fbeb2d5c75223c76e34"
     },
     {
       "path": "RUNBOOK.html",
@@ -491,6 +491,14 @@
     {
       "path": "web/index.html",
       "sha256": "8b97f1f4a96994d6bec2d2830f287ef32434af79020117a29947cd5a5575476b"
+    },
+    {
+      "path": "course-map.html",
+      "sha256": "5fc776dda7b030f8a6971236b0c201f5be32b4d52e98e333178da5a3febfb71c"
+    },
+    {
+      "path": "course-map.md",
+      "sha256": "77c092f29cba8b8383f2651a23fd0bccdd8b65338f68b67c6e07f688513cbfe8"
     }
   ],
   "hash_basis": "Git blob bytes (before checkout line-ending conversion)"

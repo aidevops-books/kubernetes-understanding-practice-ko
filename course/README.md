@@ -2,6 +2,8 @@
 
 현재 v1.6 강좌의 **핵심 15강 + 선택 심화 6강** 순서에 맞춘 프로젝트입니다. Web → API → Redis를 연결하고 실행·제어·통신·저장·복구를 확인합니다.
 
+[강의별 실습 파일 매핑표](course-map.md) · [CSV 다운로드](course-map.csv)
+
 ## 시작하기
 
 Windows PowerShell 5.1 이상, Docker의 Linux 컨테이너 엔진, kind, kubectl을 준비합니다. 압축을 풀고 프로젝트 루트에서 실행합니다. 설치된 도구와 Node 버전은 `kubectl --context kind-flowboard get nodes -o wide`로 확인합니다. 기본 Node 이미지는 설치된 kind 버전에 따르며 필요하면 setup의 `-NodeImage`로 직접 지정합니다.
