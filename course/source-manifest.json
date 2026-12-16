@@ -78,11 +78,11 @@
     },
     {
       "path": "FIELD_CAPTIONS.html",
-      "sha256": "d8e7f22bb5604d977de7c12adc6f73829d1e426358773fb55b2572f75e40d814"
+      "sha256": "36ac826734e441a1c289a20123e8e2762ca76c4cefbf3c81f3f9d3932305b725"
     },
     {
       "path": "FIELD_CAPTIONS.md",
-      "sha256": "d92e2fe7e731a371a64ddfe662f00e6546cd116801656965a2c2b1d885b75ee5"
+      "sha256": "1f767c617042d0c5ced247dd9fd8fdd34e025b036b0358bd548dd7cdbc511ab5"
     },
     {
       "path": "FINAL_CHECKLIST.html",
@@ -94,7 +94,7 @@
     },
     {
       "path": "FINAL_CHECKLIST.pdf",
-      "sha256": "292c13c11fa4a5806274189f9f328e70d2f386f4eb3c2bd8584dd0c57fa5ea4e"
+      "sha256": "164e7c4ff575d922573f21bfa6fae5add684a95989f33b1edf07b882d4a2b866"
     },
     {
       "path": "HISTORICAL_COMMANDS.html",
@@ -406,11 +406,11 @@
     },
     {
       "path": "POLICY_CHAPTERS.html",
-      "sha256": "f8be83d138fe04ea4dd83fe69301951fc7699c971e8244228706c059b9baa9d8"
+      "sha256": "dddf298c886505182f906044d850c544289c0eeb6f8c601b03dad96cec7c37e5"
     },
     {
       "path": "POLICY_CHAPTERS.md",
-      "sha256": "3bee0d145a33630a9e5e01407138e9ee69a1f17d306c297f72f199a9cb2ebb52"
+      "sha256": "0d599dc160fc0587a63b75bfec3064e2f4368548a29064e046a49caf47fd3336"
     },
     {
       "path": "QUIZ_WORKBOOK.html",

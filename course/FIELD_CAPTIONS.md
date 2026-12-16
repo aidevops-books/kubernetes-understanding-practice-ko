@@ -16,7 +16,7 @@
 |06|ch08|07-deployment.yaml:3|kind|이 문서가 생성할 리소스 종류는 Deployment입니다.|
 |06|ch08|07-deployment.yaml:4|metadata|리소스 자체의 식별 정보를 묶습니다.|
 |06|ch08|07-deployment.yaml:9|spec.replicas|유지하려는 Pod 수는 3개입니다.|
-|06|ch08|07-deployment.yaml:10|spec.selector|Deployment이 관리할 Pod의 선택 조건입니다.|
+|06|ch08|07-deployment.yaml:10|spec.selector|Deployment가 관리할 Pod의 선택 조건입니다.|
 |06|ch08|07-deployment.yaml:11|spec.selector.matchLabels|Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.|
 |06|ch08|07-deployment.yaml:13|spec.template|새 Pod를 만들 때 사용할 명세입니다.|
 |06|ch08|07-deployment.yaml:14|spec.template.metadata|새 Pod에 붙일 식별 정보입니다.|
@@ -24,26 +24,13 @@
 |06|ch08|07-deployment.yaml:20|spec.template.spec.containers.[].image|컨테이너는 flowboard-api:1.0 이미지를 실행합니다.|
 |06|ch08|07-deployment.yaml:21|spec.template.spec.containers.[].imagePullPolicy|노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.|
 |06|ch08|07-deployment.yaml:23|spec.template.spec.containers.[].ports.[].containerPort|컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.|
-|07|ch06|07-deployment.yaml:2|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
-|07|ch06|07-deployment.yaml:3|kind|이 문서가 생성할 리소스 종류는 Deployment입니다.|
-|07|ch06|07-deployment.yaml:4|metadata|리소스 자체의 식별 정보를 묶습니다.|
 |07|ch06|07-deployment.yaml:9|spec.replicas|유지하려는 Pod 수는 3개입니다.|
-|07|ch06|07-deployment.yaml:10|spec.selector|Deployment이 관리할 Pod의 선택 조건입니다.|
-|07|ch06|07-deployment.yaml:11|spec.selector.matchLabels|Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.|
-|07|ch06|07-deployment.yaml:13|spec.template|새 Pod를 만들 때 사용할 명세입니다.|
-|07|ch06|07-deployment.yaml:14|spec.template.metadata|새 Pod에 붙일 식별 정보입니다.|
-|07|ch06|07-deployment.yaml:19|spec.template.spec.containers.[].name|Pod 내부의 컨테이너 이름은 api입니다.|
-|07|ch06|07-deployment.yaml:20|spec.template.spec.containers.[].image|컨테이너는 flowboard-api:1.0 이미지를 실행합니다.|
-|07|ch06|07-deployment.yaml:21|spec.template.spec.containers.[].imagePullPolicy|노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.|
-|07|ch06|07-deployment.yaml:23|spec.template.spec.containers.[].ports.[].containerPort|컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.|
 |08|ch07|09-service.yaml:2|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
 |08|ch07|09-service.yaml:3|kind|이 문서가 생성할 리소스 종류는 Service입니다.|
 |08|ch07|09-service.yaml:8|spec.selector|Service가 전달할 Pod를 레이블 조건으로 선택합니다.|
 |08|ch07|09-service.yaml:10|spec.ports|Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.|
 |08|ch07|09-service.yaml:11|spec.ports.[].port|Service가 요청을 받는 포트는 80입니다.|
 |08|ch07|09-service.yaml:12|spec.ports.[].targetPort|Service 요청을 Pod의 3000번 포트로 전달합니다.|
-|09|ch10|09-service.yaml:2|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
-|09|ch10|09-service.yaml:3|kind|이 문서가 생성할 리소스 종류는 Service입니다.|
 |09|ch10|09-service.yaml:8|spec.selector|Service가 전달할 Pod를 레이블 조건으로 선택합니다.|
 |09|ch10|09-service.yaml:10|spec.ports|Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.|
 |09|ch10|09-service.yaml:11|spec.ports.[].port|Service가 요청을 받는 포트는 80입니다.|
@@ -62,6 +49,7 @@
 |11|ch13|11-config.yaml:4|metadata|리소스 자체의 식별 정보를 묶습니다.|
 |11|ch13|11-config.yaml:10|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
 |11|ch13|11-config.yaml:11|kind|이 문서가 생성할 리소스 종류는 Secret입니다.|
+|12|ch14|13-api-operational.yaml:29|spec.template.spec.containers.[].resources.limits|개별 컨테이너에 적용할 CPU·메모리 등의 자원 제한값입니다.|
 |12|ch14|13-api-operational.yaml:38|spec.template.spec.containers.[].livenessProbe|실패 임계값을 넘으면 컨테이너 재시작을 요청합니다.|
 |12|ch14|13-api-operational.yaml:39|spec.template.spec.containers.[].livenessProbe.httpGet|경로와 포트를 지정해 HTTP Probe를 수행합니다.|
 |12|ch14|13-api-operational.yaml:40|spec.template.spec.containers.[].livenessProbe.httpGet.path|Probe의 HTTP 검사 경로는 /health입니다.|
@@ -70,7 +58,7 @@
 |13|ch15|12-redis-pvc.yaml:3|kind|이 문서가 생성할 리소스 종류는 PersistentVolumeClaim입니다.|
 |13|ch15|12-redis-pvc.yaml:13|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
 |13|ch15|12-redis-pvc.yaml:18|spec.replicas|유지하려는 Pod 수는 1개입니다.|
-|13|ch15|12-redis-pvc.yaml:19|spec.selector|Deployment이 관리할 Pod의 선택 조건입니다.|
+|13|ch15|12-redis-pvc.yaml:19|spec.selector|Deployment가 관리할 Pod의 선택 조건입니다.|
 |13|ch15|12-redis-pvc.yaml:20|spec.selector.matchLabels|Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.|
 |13|ch15|12-redis-pvc.yaml:22|spec.template|새 Pod를 만들 때 사용할 명세입니다.|
 |13|ch15|12-redis-pvc.yaml:23|spec.template.metadata|새 Pod에 붙일 식별 정보입니다.|
@@ -89,7 +77,7 @@
 |14|ch17|14-hpa.yaml:5|metadata.name|HorizontalPodAutoscaler 리소스 이름은 flowboard-api입니다.|
 |17|ch09|10-web.yaml:2|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
 |17|ch09|10-web.yaml:7|spec.replicas|유지하려는 Pod 수는 2개입니다.|
-|17|ch09|10-web.yaml:8|spec.selector|Deployment이 관리할 Pod의 선택 조건입니다.|
+|17|ch09|10-web.yaml:8|spec.selector|Deployment가 관리할 Pod의 선택 조건입니다.|
 |17|ch09|10-web.yaml:9|spec.selector.matchLabels|Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.|
 |17|ch09|10-web.yaml:11|spec.template|새 Pod를 만들 때 사용할 명세입니다.|
 |17|ch09|10-web.yaml:12|spec.template.metadata|새 Pod에 붙일 식별 정보입니다.|
@@ -116,14 +104,6 @@
 |18|ch12|18-gateway.yaml:30|spec.rules.[].backendRefs|요청을 전달할 백엔드 Service의 목록입니다.|
 |18|ch12|18-gateway.yaml:37|spec.rules.[].backendRefs|요청을 전달할 백엔드 Service의 목록입니다.|
 |18|ch12|18-gateway.yaml:39|spec.rules.[].backendRefs.[].port|백엔드 Service의 80번 포트를 참조합니다.|
-|19|ch16|16-redis-statefulset.yaml:3|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
-|19|ch16|16-redis-statefulset.yaml:4|kind|이 문서가 생성할 리소스 종류는 Service입니다.|
-|19|ch16|16-redis-statefulset.yaml:5|metadata|리소스 자체의 식별 정보를 묶습니다.|
-|19|ch16|16-redis-statefulset.yaml:8|spec.selector|Service가 전달할 Pod를 레이블 조건으로 선택합니다.|
-|19|ch16|16-redis-statefulset.yaml:10|spec.ports|Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.|
-|19|ch16|16-redis-statefulset.yaml:11|spec.ports.[].port|Service가 요청을 받는 포트는 6379입니다.|
-|19|ch16|16-redis-statefulset.yaml:12|spec.ports.[].targetPort|Service 요청을 Pod의 6379번 포트로 전달합니다.|
-|19|ch16|16-redis-statefulset.yaml:15|apiVersion|이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.|
 |19|ch16|16-redis-statefulset.yaml:21|spec.selector|Service가 전달할 Pod를 레이블 조건으로 선택합니다.|
 |19|ch16|16-redis-statefulset.yaml:24|spec.ports.[].port|Service가 요청을 받는 포트는 6379입니다.|
 |19|ch16|16-redis-statefulset.yaml:25|spec.ports.[].targetPort|Service 요청을 Pod의 6379번 포트로 전달합니다.|
@@ -176,7 +156,10 @@
 |21|ch19|17-namespace-guardrails.yaml:25|metadata|리소스 자체의 식별 정보를 묶습니다.|
 |21|ch19|17-namespace-guardrails.yaml:26|metadata.name|LimitRange 리소스 이름은 dev-defaults입니다.|
 |21|ch19|17-namespace-guardrails.yaml:27|metadata.namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|
-|21|ch19|17-namespace-guardrails.yaml:29|spec.limits|LimitRange의 리소스 제한과 기본값을 정의합니다.|
+|21|ch19|17-namespace-guardrails.yaml:29|spec.limits|Namespace에 적용할 자원 제한 정책의 목록입니다.|
+|21|ch19|17-namespace-guardrails.yaml:30|spec.limits.[].type|이 정책 항목을 컨테이너에 적용합니다.|
+|21|ch19|17-namespace-guardrails.yaml:32|spec.limits.[].defaultRequest.cpu|컨테이너의 CPU 요청량을 생략했을 때 적용할 기본값입니다.|
+|21|ch19|17-namespace-guardrails.yaml:36|spec.limits.[].default.memory|컨테이너의 메모리 제한량을 생략했을 때 적용할 기본값입니다.|
 |21|ch19|17-namespace-guardrails.yaml:38|apiVersion|ServiceAccount에 적용할 Kubernetes API 버전입니다.|
 |21|ch19|17-namespace-guardrails.yaml:39|kind|이 문서가 생성할 리소스 종류는 ServiceAccount입니다.|
 |21|ch19|17-namespace-guardrails.yaml:42|metadata.namespace|이 항목이 속한 Namespace는 flowboard-dev입니다.|

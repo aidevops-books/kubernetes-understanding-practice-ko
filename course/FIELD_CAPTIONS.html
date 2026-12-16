@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>강조 코드별 화면 설명</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="강조-코드별-화면-설명">강조 코드별 화면 설명</h1>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>강조 코드별 화면 설명</title><style>body{font:20px/1.85 "Malgun Gothic",sans-serif;color:#17283a;background:#f6f4ef;max-width:1400px;margin:40px auto;padding:24px}a{color:#006b62}pre,.codehilite pre{font:36px/1.5 Consolas,monospace;background:#0d1b2a;color:#f1f5fa;padding:24px;overflow:auto;white-space:pre}pre code{font:36px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:12px}h2{margin-top:44px}</style><h1 id="_1">강조 코드별 화면 설명</h1>
 <p>현재 강조 행의 전체 YAML 경로와 리소스 종류를 기준으로 표시하는 설명입니다. 같은 파일이라도 강조 행이 바뀌면 설명이 바뀝니다. 해석이 모호한 행은 설명을 표시하지 않습니다. 정적 슬라이드는 하단의 공통 설명을 생략하고, PPTX 노트와 아래 표에 필드별 설명을 제공합니다.</p>
 <table>
 <thead>
@@ -100,7 +100,7 @@
 <td>ch08</td>
 <td>07-deployment.yaml:10</td>
 <td>spec.selector</td>
-<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+<td>Deployment가 관리할 Pod의 선택 조건입니다.</td>
 </tr>
 <tr>
 <td>06</td>
@@ -150,27 +150,6 @@
 <td>07-deployment.yaml:23</td>
 <td>spec.template.spec.containers.[].ports.[].containerPort</td>
 <td>컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:2</td>
-<td>apiVersion</td>
-<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:3</td>
-<td>kind</td>
-<td>이 문서가 생성할 리소스 종류는 Deployment입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:4</td>
-<td>metadata</td>
-<td>리소스 자체의 식별 정보를 묶습니다.</td>
 </tr>
 <tr>
 <td>07</td>
@@ -178,62 +157,6 @@
 <td>07-deployment.yaml:9</td>
 <td>spec.replicas</td>
 <td>유지하려는 Pod 수는 3개입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:10</td>
-<td>spec.selector</td>
-<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:11</td>
-<td>spec.selector.matchLabels</td>
-<td>Deployment의 Pod 선택 조건을 키와 값으로 지정합니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:13</td>
-<td>spec.template</td>
-<td>새 Pod를 만들 때 사용할 명세입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:14</td>
-<td>spec.template.metadata</td>
-<td>새 Pod에 붙일 식별 정보입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:19</td>
-<td>spec.template.spec.containers.[].name</td>
-<td>Pod 내부의 컨테이너 이름은 api입니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:20</td>
-<td>spec.template.spec.containers.[].image</td>
-<td>컨테이너는 flowboard-api:1.0 이미지를 실행합니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:21</td>
-<td>spec.template.spec.containers.[].imagePullPolicy</td>
-<td>노드에 이미지가 있으면 재사용하고, 없으면 가져옵니다.</td>
-</tr>
-<tr>
-<td>07</td>
-<td>ch06</td>
-<td>07-deployment.yaml:23</td>
-<td>spec.template.spec.containers.[].ports.[].containerPort</td>
-<td>컨테이너 포트 3000 선언이며 실제 리슨은 앱이 결정합니다.</td>
 </tr>
 <tr>
 <td>08</td>
@@ -276,20 +199,6 @@
 <td>09-service.yaml:12</td>
 <td>spec.ports.[].targetPort</td>
 <td>Service 요청을 Pod의 3000번 포트로 전달합니다.</td>
-</tr>
-<tr>
-<td>09</td>
-<td>ch10</td>
-<td>09-service.yaml:2</td>
-<td>apiVersion</td>
-<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
-</tr>
-<tr>
-<td>09</td>
-<td>ch10</td>
-<td>09-service.yaml:3</td>
-<td>kind</td>
-<td>이 문서가 생성할 리소스 종류는 Service입니다.</td>
 </tr>
 <tr>
 <td>09</td>
@@ -420,6 +329,13 @@
 <tr>
 <td>12</td>
 <td>ch14</td>
+<td>13-api-operational.yaml:29</td>
+<td>spec.template.spec.containers.[].resources.limits</td>
+<td>개별 컨테이너에 적용할 CPU·메모리 등의 자원 제한값입니다.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ch14</td>
 <td>13-api-operational.yaml:38</td>
 <td>spec.template.spec.containers.[].livenessProbe</td>
 <td>실패 임계값을 넘으면 컨테이너 재시작을 요청합니다.</td>
@@ -478,7 +394,7 @@
 <td>ch15</td>
 <td>12-redis-pvc.yaml:19</td>
 <td>spec.selector</td>
-<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+<td>Deployment가 관리할 Pod의 선택 조건입니다.</td>
 </tr>
 <tr>
 <td>13</td>
@@ -611,7 +527,7 @@
 <td>ch09</td>
 <td>10-web.yaml:8</td>
 <td>spec.selector</td>
-<td>Deployment이 관리할 Pod의 선택 조건입니다.</td>
+<td>Deployment가 관리할 Pod의 선택 조건입니다.</td>
 </tr>
 <tr>
 <td>17</td>
@@ -794,62 +710,6 @@
 <td>18-gateway.yaml:39</td>
 <td>spec.rules.[].backendRefs.[].port</td>
 <td>백엔드 Service의 80번 포트를 참조합니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:3</td>
-<td>apiVersion</td>
-<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:4</td>
-<td>kind</td>
-<td>이 문서가 생성할 리소스 종류는 Service입니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:5</td>
-<td>metadata</td>
-<td>리소스 자체의 식별 정보를 묶습니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:8</td>
-<td>spec.selector</td>
-<td>Service가 전달할 Pod를 레이블 조건으로 선택합니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:10</td>
-<td>spec.ports</td>
-<td>Service 포트와 Pod의 대상 포트를 연결하는 목록입니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:11</td>
-<td>spec.ports.[].port</td>
-<td>Service가 요청을 받는 포트는 6379입니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:12</td>
-<td>spec.ports.[].targetPort</td>
-<td>Service 요청을 Pod의 6379번 포트로 전달합니다.</td>
-</tr>
-<tr>
-<td>19</td>
-<td>ch16</td>
-<td>16-redis-statefulset.yaml:15</td>
-<td>apiVersion</td>
-<td>이 리소스에 적용할 Kubernetes API 그룹과 버전입니다.</td>
 </tr>
 <tr>
 <td>19</td>
@@ -1220,7 +1080,28 @@
 <td>ch19</td>
 <td>17-namespace-guardrails.yaml:29</td>
 <td>spec.limits</td>
-<td>LimitRange의 리소스 제한과 기본값을 정의합니다.</td>
+<td>Namespace에 적용할 자원 제한 정책의 목록입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:30</td>
+<td>spec.limits.[].type</td>
+<td>이 정책 항목을 컨테이너에 적용합니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:32</td>
+<td>spec.limits.[].defaultRequest.cpu</td>
+<td>컨테이너의 CPU 요청량을 생략했을 때 적용할 기본값입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ch19</td>
+<td>17-namespace-guardrails.yaml:36</td>
+<td>spec.limits.[].default.memory</td>
+<td>컨테이너의 메모리 제한량을 생략했을 때 적용할 기본값입니다.</td>
 </tr>
 <tr>
 <td>21</td>
